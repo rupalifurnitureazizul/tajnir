@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3f7a72">
+<title>তাজ নীড় — ভাড়া আদায়</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="তাজ নীড়">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f2ee;--card:#fff;--ink:#2a2f2d;--mut:#7b807d;--line:#e6e3dc;--pri:#3f7a72;--pri2:#2f6159;--pris:#e3eeeb;--ok:#3e7d5c;--oks:#e2f0e7;--pt:#9c7128;--pts:#f6ecd6;--du:#ad5a52;--dus:#f6e3e0;--wt:#58789a;--wts:#e4ecf4;--vc:#97948c;--vcs:#ebeae5;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+a{color:var(--pri2)}
+.ic{flex:none;vertical-align:middle}
+.main{max-width:760px;margin:0 auto;padding:12px 14px calc(150px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 12px}
+.top h1{margin:0;font-size:20px;font-weight:600;line-height:1.3}
+.top .sub{font-size:12.5px;color:var(--mut)}
+.top .lft{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:38px;height:38px;border-radius:11px;background:var(--pris);color:var(--pri2);display:grid;place-items:center;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.sec-t{font-size:13px;color:var(--mut);font-weight:500;margin:18px 4px 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:11px 13px}
+.tile .l{font-size:12.5px;color:var(--mut)}
+.tile .v{font-size:20px;font-weight:600;margin-top:1px;line-height:1.35}
+.tile .s{font-size:12px;color:var(--mut)}
+.tile.due .v{color:var(--du)}
+@media(min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.bar{height:7px;background:var(--pris);border-radius:8px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:8px}
+.monthbar{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 12px}
+.monthbar button{border:1px solid var(--line);background:var(--card);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--pri2)}
+.monthbar b{font-weight:600;min-width:140px;text-align:center}
+.floor{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.floor:last-of-type{border-bottom:0}
+.fl{width:60px;flex:none;font-size:12.5px;color:var(--mut);padding-top:7px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;flex:1}
+.uchip{border:0;border-radius:10px;padding:6px 9px;min-width:70px;text-align:left;display:flex;flex-direction:column;line-height:1.3}
+.uchip b{font-weight:600;font-size:14px}
+.uchip small{font-size:11px;opacity:.9}
+.s-ok{background:var(--oks);color:var(--ok)}.s-part{background:var(--pts);color:var(--pt)}.s-due{background:var(--dus);color:var(--du)}.s-wait{background:var(--wts);color:var(--wt)}.s-vac{background:var(--vcs);color:var(--vc)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.list .row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list .row:last-child{border-bottom:0}
+.list .row.tap{cursor:pointer}
+.grow{flex:1;min-width:0}
+.t1{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t2{font-size:12.5px;color:var(--mut)}
+.amt{font-weight:600;white-space:nowrap;text-align:right}
+.amt small{display:block;font-weight:400;font-size:11.5px;color:var(--mut)}
+.icon-btn{border:1px solid var(--line);background:var(--card);width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--pri2);flex:none}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:500;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.soft{background:var(--pris);border-color:transparent;color:var(--pri2)}
+.btn.danger{color:var(--du)}
+.btn.block{width:100%}
+.btn.sm{padding:6px 10px;font-size:13.5px;border-radius:9px}
+.btn:disabled{opacity:.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns .btn{flex:1 1 auto}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+.tabbar .in{display:flex;max-width:760px;width:100%}
+.tabbar button{flex:1;border:0;background:none;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;color:var(--mut)}
+.tabbar button.on{color:var(--pri2);font-weight:500}
+.fab{position:fixed;right:max(16px,calc(50% - 364px));bottom:calc(70px + env(safe-area-inset-bottom));z-index:21;background:var(--pri);color:#fff;border:0;border-radius:26px;padding:11px 18px;display:flex;align-items:center;gap:6px;font-weight:500;box-shadow:0 6px 18px rgba(47,97,89,.25)}
+.empty{text-align:center;color:var(--mut);padding:18px 6px;font-size:14px}
+.pill{display:inline-block;font-size:11.5px;padding:1px 9px;border-radius:20px;white-space:nowrap}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.kv.tot{border-top:1px dashed var(--line);margin-top:5px;padding-top:7px;font-weight:600}
+.mut{color:var(--mut)}.small{font-size:12.5px}.due-c{color:var(--du)}.ok-c{color:var(--ok)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-weight:500;color:var(--mut);font-size:12px;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.hero .v{font-size:26px;font-weight:600;line-height:1.2}
+.set-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left}
+.set-row:last-child{border-bottom:0}
+.set-row .ic{color:var(--pri2)}
+.set-row .chev{color:var(--mut)}
+.chart text{font-family:inherit;fill:var(--mut);font-size:10px}
+.login{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.login .logo{width:64px;height:64px;border-radius:18px;margin-bottom:14px}
+.login h1{margin:0;font-weight:600;font-size:24px}
+.login p{color:var(--mut);margin:4px 0 22px}
+.sheet-wrap{position:fixed;inset:0;z-index:50}
+.sheet-bg{position:absolute;inset:0;background:rgba(30,35,33,.35);opacity:0;transition:opacity .2s}
+.sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:92vh;background:var(--bg);border-radius:18px 18px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .22s ease,opacity .2s}
+.open .sheet-bg{opacity:1}.open .sheet{transform:none}
+@media(min-width:700px){.sheet{bottom:auto;top:50%;border-radius:18px;transform:translateY(-45%);opacity:0;max-height:88vh}.open .sheet{transform:translateY(-50%);opacity:1}}
+.grip{width:38px;height:4px;border-radius:4px;background:#d5d2ca;margin:8px auto 0;flex:none}
+.sh-h{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 2px 16px;flex:none}
+.sh-h b{font-size:17px;font-weight:600}
+.sh-b{padding:8px 16px 16px;overflow:auto;flex:1;-webkit-overflow-scrolling:touch}
+.sh-f{padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none}
+.x{border:0;background:none;color:var(--mut);padding:8px;display:grid}
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 11px;font-size:16px;outline:none;-webkit-appearance:none;appearance:none;min-height:44px}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,#999 50%),linear-gradient(135deg,#999 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:28px}
+.fld textarea{min-height:150px;resize:vertical;line-height:1.55}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--pri)}
+.fld em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font-size:13.5px}
+.seg button.on{background:var(--pris);border-color:var(--pri);color:var(--pri2)}
+.calc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:4px}
+.calc h4{margin:6px 0 3px;font-size:12.5px;font-weight:500;color:var(--mut)}
+.note{font-size:12.5px;color:var(--mut);background:var(--pris);border-radius:10px;padding:8px 11px;margin:6px 0 12px}
+.linkbtn{border:0;background:none;color:var(--pri2);padding:0;font-size:13px;text-decoration:underline}
+.done-ic{width:56px;height:56px;border-radius:50%;background:var(--oks);color:var(--ok);display:grid;place-items:center;margin:6px auto 10px}
+.steps{margin:0;padding-left:20px}.steps li{margin:4px 0}
+.selfloor{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}
+.selfloor .fl{padding-top:4px;border:0;background:none;text-align:left;color:var(--pri2);text-decoration:underline;font-size:12.5px}
+.selchip{border:1px solid var(--line);background:#fff;border-radius:9px;padding:4px 9px;font-size:13px;line-height:1.3;text-align:left}
+.selchip small{display:block;font-size:11px;color:var(--mut)}
+.selchip.on{background:var(--pris);border-color:var(--pri);color:var(--pri2)}
+.selchip:disabled{opacity:.45}
+.preview{white-space:pre-wrap;background:#e9f2ee;border-radius:12px 12px 12px 3px;padding:10px 12px;font-size:14px}
+.qrow.sent{opacity:.55}
+#toast{position:fixed;left:50%;bottom:calc(126px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#2f3634;color:#fff;padding:8px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.loading{min-height:80vh;display:grid;place-items:center;color:var(--mut)}
+.rc{max-width:430px;margin:0 auto;padding:22px 14px 40px}
+.rc-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;position:relative;overflow:hidden}
+.rc-head{text-align:center;border-bottom:1px dashed var(--line);padding-bottom:14px;margin-bottom:12px}
+.rc-head .logo{margin:0 auto 8px}
+.rc-head h1{font-size:19px;font-weight:600;margin:0;line-height:1.35}
+.rc-head .ad{font-size:12px;color:var(--mut)}
+.rc-title{font-size:12.5px;color:var(--pri2);margin-top:8px;letter-spacing:.3px}
+.rc-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:10px}
+.rc-who{font-size:14px;margin-bottom:10px}
+.rc-who b{font-weight:500}
+.rc-items .kv{font-size:14px;padding:5px 0;border-bottom:1px solid #f0eee9}
+.rc-items .kv small{display:block;color:var(--mut);font-size:11.5px}
+.rc-total{background:var(--pris);border-radius:12px;padding:12px;text-align:center;margin:14px 0 10px}
+.rc-total .l{font-size:12.5px;color:var(--pri2)}
+.rc-total .v{font-size:24px;font-weight:600;color:var(--pri2);line-height:1.3}
+.rc-st{text-align:center;font-size:13.5px}
+.rc-foot{text-align:center;margin-top:18px;font-size:13px;color:var(--mut)}
+.rc-wa{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:8px 16px;color:var(--pri2);text-decoration:none;margin-top:8px;font-size:14px;background:#fff}
+.stamp{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);border:2px solid var(--du);color:var(--du);padding:6px 14px;border-radius:8px;font-weight:600;background:rgba(255,255,255,.88);white-space:nowrap}
+.rc-print{text-align:center;margin-top:14px}
+@media print{.noprint{display:none!important}body{background:#fff}.rc-card{border:0}}
+</style>
+</head>
+<body>
+<div id="app"><div class="loading">লোড হচ্ছে…</div></div>
+<div id="sheets"></div>
+<div id="toast"></div>
+<script>
+'use strict';
+/* =====================================================================
+   তাজ নীড় — ভাড়া আদায় অ্যাপ
+   ===================================================================== */
+const VERSION='1.0';
+// Firebase প্রজেক্টের config এখানে বসবে। ফাঁকা থাকলে অ্যাপ "লোকাল মোডে" (শুধু এই ডিভাইসে) চলে।
+const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",storageBucket:"",messagingSenderId:"",appId:""};
+const LOCAL=!FIREBASE_CONFIG.apiKey;
+const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
+
+/* ---------- ছোট সহায়ক ---------- */
+const $=s=>document.querySelector(s);
+const BN='০১২৩৪৫৬৭৮৯';
+const bn=v=>String(v).replace(/[0-9]/g,d=>BN[d]);
+const toEn=v=>String(v==null?'':v).replace(/[০-৯]/g,d=>BN.indexOf(d));
+const num=v=>{const x=parseFloat(toEn(v).replace(/[^0-9.\-]/g,''));return isFinite(x)?x:0;};
+const p2=n=>String(n).padStart(2,'0');
+const money=n=>(n<0?'−':'')+'৳'+bn(Math.round(Math.abs(n)).toLocaleString('en-IN'));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const MONS=['জানু','ফেব্রু','মার্চ','এপ্রি','মে','জুন','জুলা','আগ','সেপ্টে','অক্টো','নভে','ডিসে'];
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());};
+const ym=d=>d.slice(0,7);
+const addMon=(m,k)=>{let y=+m.slice(0,4),i=+m.slice(5,7)-1+k;y+=Math.floor(i/12);i=((i%12)+12)%12;return y+'-'+p2(i+1);};
+const monLabel=m=>m==='0000-00'?'আগের বকেয়া':MON[+m.slice(5,7)-1]+' '+bn(m.slice(0,4));
+const dateLabel=d=>d?bn(+d.slice(8,10))+' '+MON[+d.slice(5,7)-1]+' '+bn(d.slice(0,4)):'';
+const dnum=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))/864e5;
+const daysBetween=(a,b)=>Math.round(dnum(b)-dnum(a));
+const dim=m=>new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
+const dueDate=m=>m+'-'+p2(Math.min(S.settings.dueDay||10,dim(m)));
+const uid=(n=20)=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';let s='';const a=crypto.getRandomValues(new Uint8Array(n));for(const x of a)s+=c[x%c.length];return s;};
+const clean=o=>JSON.parse(JSON.stringify(o));
+const FLOORS={1:'নিচতলা',2:'২য় তলা',3:'৩য় তলা',4:'৪র্থ তলা',5:'৫ম তলা',6:'৬ষ্ঠ তলা',7:'৭ম তলা',8:'৮ম তলা',9:'৯ম তলা',10:'১০ম তলা'};
+const floorLabel=f=>FLOORS[f]||bn(f)+' তলা';
+const METHODS=['নগদ টাকা','বিকাশ','নগদ (অ্যাপ)','রকেট','ব্যাংক'];
+const isAndroid=/android/i.test(navigator.userAgent);
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+
+const IC={
+home:'<path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5h4v5"/>',
+building:'<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h1.5M13.5 7H15M9 11h1.5M13.5 11H15M9 15h1.5M13.5 15H15M11 21v-3h2v3"/>',
+wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M15.5 14.5h2"/>',
+chat:'<path d="M4.5 5.5h15v10.5h-9.5L5.5 19.5V16h-1z"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
+wa:'<path d="M4.5 19.5l1.2-3.6a7.8 7.8 0 1 1 2.6 2.4z"/><path d="M9.2 8.6c-.3 2.6 2.1 5.4 5.2 5.9l.9-1.3-1.7-.9-.8.8c-.9-.4-1.9-1.4-2.3-2.3l.8-.8-.8-1.7z"/>',
+phone:'<path d="M6 3.5h3.2l1.6 4.2-2 1.3a10.5 10.5 0 0 0 6.2 6.2l1.3-2 4.2 1.6V18a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 4.5 5.1 1.5 1.5 0 0 1 6 3.5z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+left:'<path d="M14.5 6l-6 6 6 6"/>',
+right:'<path d="M9.5 6l6 6-6 6"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+download:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+upload:'<path d="M12 16V5M7 10l5-5 5 5M5 20h14"/>',
+user:'<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.4-3.6 4.2-5.5 7.5-5.5s6.1 1.9 7.5 5.5"/>',
+trash:'<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>',
+edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+install:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M12 7v7M9.2 11.3 12 14l2.8-2.7"/>',
+logout:'<path d="M14 4h4.5v16H14"/><path d="M10 8l-4 4 4 4M6 12h10"/>',
+cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 18z"/>',
+flame:'<path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.3 3-5 3.5-8.9 2.7 1.6 3.9 3.6 4 5.6.8-.5 1.4-1.6 1.6-2.7 1.8 1.6 2.9 3.6 2.9 6 0 3.2-2.4 5.6-6 5.6z"/>',
+rule:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+house:'<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><rect x="10" y="13" width="4" height="7"/>',
+copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/>',
+};
+const ic=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[n]||''}</svg>`;
+
+/* ---------- মেসেজের খসড়া ---------- */
+const TPL_INFO={receipt:'টাকা জমার রশিদ',reminder:'বকেয়া স্মরণ',urgent:'জরুরি ভাড়া আদায়',meeting:'সভার নোটিশ',notice:'সাধারণ নোটিশ'};
+const DEFAULT_TPL={
+receipt:'আসসালামু আলাইকুম, {নাম}।\n{বাড়ি}, {ইউনিট} — {মাস} বাবদ {টাকা} বুঝে পেয়েছি।{বাকি_লাইন}\n\nরশিদ দেখুন: {লিংক}\n\nধন্যবাদ।',
+reminder:'আসসালামু আলাইকুম, {নাম}।\n{ইউনিট}-এর ভাড়া বাবদ এখন পর্যন্ত {বকেয়া} পরিশোধ বাকি আছে। প্রতি মাসের {শেষ_তারিখ} তারিখের পর প্রতিদিন {জরিমানা_হার} করে জরিমানা যোগ হয়।\nঅনুগ্রহ করে দ্রুত পরিশোধ করুন।\n\n— {বাড়ি}',
+urgent:'জরুরি অনুরোধ — {বাড়ি}\n\n{নাম}, {ইউনিট}-এর বকেয়া {বকেয়া} {তারিখ}-এর মধ্যে পরিশোধ করার জন্য অনুরোধ করা হলো।\n\nধন্যবাদ।',
+meeting:'আসসালামু আলাইকুম, {নাম}।\n{বাড়ি}-এর ভাড়াটিয়াদের নিয়ে একটি সভা হবে।\n\nবিষয়: {বিষয়}\nতারিখ: {তারিখ}\nসময়: {সময়}\nস্থান: {স্থান}\n\nআপনার উপস্থিতি কামনা করছি।',
+notice:'আসসালামু আলাইকুম, {নাম}।\n\n{বিষয়}\n\n— {বাড়ি}'
+};
+const TPL_KEYS={receipt:'{নাম} {ইউনিট} {বাড়ি} {মাস} {টাকা} {তারিখ} {বাকি_লাইন} {লিংক}',reminder:'{নাম} {ইউনিট} {বাড়ি} {বকেয়া} {শেষ_তারিখ} {জরিমানা_হার}',urgent:'{নাম} {ইউনিট} {বাড়ি} {বকেয়া} {তারিখ}',meeting:'{নাম} {ইউনিট} {বাড়ি} {বিষয়} {তারিখ} {সময়} {স্থান}',notice:'{নাম} {ইউনিট} {বাড়ি} {বিষয়}'};
+const fill=(t,v)=>String(t||'').replace(/\{([^{}]+)\}/g,(m,k)=>v[k]!=null?v[k]:m);
+const tpl=k=>(S.settings.templates&&S.settings.templates[k])||DEFAULT_TPL[k];
+
+/* ---------- অবস্থা ও তথ্য ---------- */
+const S={settings:null,tenants:[],payments:[],user:null,loaded:false,view:{v:'home'},month:ym(todayStr()),_receipts:{}};
+let db=null,auth=null;
+
+function defaultSettings(){
+  const units=[],m=ym(todayStr());
+  const add=(floor,type,name)=>units.push({id:uid(8),floor,type,name,hist:[{from:m,rent:0,gas:0}]});
+  ['১','২','৩'].forEach(i=>add(1,'shop','দোকান-'+i));
+  ['ক','খ','গ'].forEach(x=>add(2,'flat','২-'+x));
+  ['ক','খ'].forEach(x=>add(3,'flat','৩-'+x));
+  ['ক','খ','গ','ঘ'].forEach(x=>add(4,'flat','৪-'+x));
+  ['ক','খ','গ','ঘ'].forEach(x=>add(5,'flat','৫-'+x));
+  return {houseName:'তাজ নীড়',address:'',waNumber:'',callNumber:'',ownerName:'',dueDay:10,penaltyRate:100,waApp:'auto',templates:{...DEFAULT_TPL},receiptSeq:0,units};
+}
+
+const LS='tajnir_local_v1';
+function lsLoad(){try{const d=JSON.parse(localStorage.getItem(LS)||'null');if(d){S.settings=d.settings;S.tenants=d.tenants||[];S.payments=d.payments||[];S._receipts=d.receipts||{};}}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({settings:S.settings,tenants:S.tenants,payments:S.payments,receipts:S._receipts}));}catch(e){toast('ডিভাইসে জায়গা নেই');}}
+const fbErr=e=>{console.error(e);toast('সংরক্ষণে সমস্যা: '+(e&&e.code||''));};
+const Data={
+  settings(o){o=clean(o);S.settings=o;if(LOCAL){lsSave();refresh();}else db.doc('app/settings').set(o).catch(fbErr);},
+  put(col,o){o=clean(o);if(LOCAL){const a=S[col],i=a.findIndex(x=>x.id===o.id);if(i>=0)a[i]=o;else a.push(o);lsSave();refresh();}else db.collection(col).doc(o.id).set(o).catch(fbErr);},
+  del(col,id){if(LOCAL){S[col]=S[col].filter(x=>x.id!==id);lsSave();refresh();}else db.collection(col).doc(id).delete().catch(fbErr);},
+  receipt(id,o){if(LOCAL){S._receipts[id]={...(S._receipts[id]||{}),...o};lsSave();}else db.collection('receipts').doc(id).set(clean(o),{merge:true}).catch(fbErr);}
+};
+
+/* ---------- হিসাবের মূল যুক্তি ---------- */
+const unitById=id=>S.settings.units.find(u=>u.id===id);
+const tenantById=id=>S.tenants.find(t=>t.id===id);
+const unitLabel=u=>u?(u.type==='shop'?u.name:'ফ্ল্যাট '+u.name):'—';
+const sortedUnits=()=>[...S.settings.units].sort((a,b)=>b.floor-a.floor||(a.type===b.type?0:a.type==='shop'?-1:1)||String(a.name).localeCompare(String(b.name),'bn'));
+function chargeFor(u,m){
+  if(!u||!u.hist||!u.hist.length)return {rent:0,gas:0};
+  const h=[...u.hist].sort((a,b)=>a.from<b.from?-1:1);let c=h[0];
+  for(const e of h){if(e.from<=m)c=e;else break;}
+  return {rent:+c.rent||0,gas:+c.gas||0};
+}
+const activeAt=(t,m)=>t.startMonth<=m&&(!t.endMonth||t.endMonth>=m);
+const tenantOf=(unitId,m)=>S.tenants.find(t=>t.unitId===unitId&&activeAt(t,m));
+const currentTenant=unitId=>{const c=ym(todayStr());return S.tenants.find(t=>t.unitId===unitId&&(!t.endMonth||t.endMonth>=c));};
+function penOf(b,d){
+  if(b.opening||b.principal<=0)return 0;
+  const days=daysBetween(b.due,d);
+  return days>0?days*(+S.settings.penaltyRate||0):0;
+}
+/* একজন ভাড়াটিয়ার পুরো হিসাব: মাসভিত্তিক বিল, প্রতিটি জমা কোথায় গেল, জরিমানা
+   নিয়ম: জমা প্রথমে পুরোনো মাসের ভাড়া+গ্যাসে যায়, তারপর জমার দিন পর্যন্ত জমা জরিমানায়,
+   তারপর সামনের মাসে (অগ্রিম)। একটি মাসের বিল পুরো শোধ হওয়ার দিন পর্যন্ত সেই মাসের জরিমানা বাড়ে। */
+function ledger(t,asOf,extra){
+  asOf=asOf||todayStr();
+  const u=unitById(t.unitId),cur=ym(asOf);
+  const last=t.endMonth&&t.endMonth<cur?t.endMonth:cur;
+  const bills=[];
+  if(+t.openingDue>0)bills.push({month:'0000-00',opening:true,rent:0,gas:0,principal:+t.openingDue,rem:+t.openingDue,clear:null});
+  if(t.startMonth)for(let m=t.startMonth;m<=last;m=addMon(m,1)){const c=chargeFor(u,m),pr=c.rent+c.gas;const dd=dueDate(m);bills.push({month:m,due:t.moveIn&&t.moveIn>dd?t.moveIn:dd,rent:c.rent,gas:c.gas,principal:pr,rem:pr,clear:pr<=0?m+'-01':null});}
+  let pays=S.payments.filter(p=>p.tenantId===t.id);
+  if(extra)pays=pays.concat([extra]);
+  pays.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.createdAt||0)-(b.createdAt||0));
+  let penPaid=0,penWaived=0,credit=0;const allocs={};
+  for(const p of pays){
+    const a={items:[],penalty:0,waived:0,advance:0},pm=ym(p.date);let amt=+p.amount||0;
+    const take=b=>{const x=Math.min(amt,b.rem);b.rem-=x;amt-=x;a.items.push({month:b.month,amount:x,rent:b.rent,gas:b.gas,principal:b.principal,full:b.rem<=0});if(b.rem<=0)b.clear=p.date;};
+    for(const b of bills){if(amt<=0)break;if(b.month>pm||b.rem<=0)continue;take(b);}
+    let out=bills.filter(b=>b.month<=pm).reduce((s,b)=>s+penOf(b,b.clear||p.date),0)-penPaid-penWaived;
+    const w=Math.min(+p.waive||0,Math.max(0,out));penWaived+=w;out-=w;a.waived=w;
+    const x=Math.min(amt,Math.max(0,out));penPaid+=x;amt-=x;a.penalty=x;
+    for(const b of bills){if(amt<=0)break;if(b.month<=pm||b.rem<=0)continue;take(b);}
+    if(amt>0){credit+=amt;a.advance=amt;}
+    allocs[p.id]=a;
+  }
+  const penAcc=bills.reduce((s,b)=>s+penOf(b,b.clear||asOf),0);
+  const penDue=Math.max(0,penAcc-penPaid-penWaived);
+  const prDue=bills.reduce((s,b)=>s+b.rem,0);
+  const overPr=bills.reduce((s,b)=>s+((b.opening||b.due<asOf)?b.rem:0),0);
+  const running=bills.some(b=>!b.opening&&b.rem>0&&b.due<asOf);
+  const oldest=bills.find(b=>b.rem>0&&!b.opening&&b.due<asOf);
+  return {bills,penAcc,penPaid,penWaived,penDue,prDue,credit,due:prDue+penDue-credit,overdue:Math.max(0,overPr+penDue-credit),running,lateDays:oldest?daysBetween(oldest.due,asOf):0,allocs};
+}
+let LC={};
+const L=t=>LC[t.id]||(LC[t.id]=ledger(t));
+function unitStatus(u,m){
+  const t=tenantOf(u.id,m);if(!t)return {k:'vac'};
+  const b=L(t).bills.find(x=>x.month===m);
+  if(!b)return {k:'wait',t};
+  if(b.principal<=0||b.rem<=0)return {k:'ok',t,b};
+  if(b.rem<b.principal)return {k:'part',t,b};
+  return {k:todayStr()<=b.due?'wait':'due',t,b};
+}
+const partLbl=i=>i.amount<i.principal?(i.full?' (বাকি অংশ)':' (আংশিক)'):'';
+const ST_L={ok:'পরিশোধিত',part:'আংশিক',due:'বাকি',wait:'অপেক্ষমান',vac:'খালি'};
+const ST_C={ok:'ok',part:'pt',due:'du',wait:'wt',vac:'vc'};
+const payInMonth=m=>S.payments.filter(p=>ym(p.date)===m).reduce((s,p)=>s+(+p.amount||0),0);
+function billedFor(m){let s=0;S.settings.units.forEach(u=>{const t=tenantOf(u.id,m);if(t){const c=chargeFor(u,m);s+=c.rent+c.gas;}});return s;}
+function dueList(){return S.tenants.map(t=>({t,L:L(t)})).filter(x=>x.L.overdue>0).sort((a,b)=>b.L.overdue-a.L.overdue);}
+
+/* ---------- WhatsApp ---------- */
+function waNum(p){let d=toEn(p).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('0')&&d.length===11)d='88'+d;else if(d.length===10&&d.startsWith('1'))d='880'+d;return d;}
+function waLink(phone,text){
+  const p=waNum(phone),t=encodeURIComponent(text||''),app=S.settings&&S.settings.waApp;
+  if(isAndroid&&(app==='w4b'||app==='wa'))return `intent://send/?phone=${p}&text=${t}#Intent;scheme=whatsapp;package=${app==='w4b'?'com.whatsapp.w4b':'com.whatsapp'};end`;
+  return `https://wa.me/${p}${text?'?text='+t:''}`;
+}
+function openWA(phone,text){
+  if(!waNum(phone)){toast('WhatsApp নম্বর দেওয়া নেই');return;}
+  const u=waLink(phone,text);if(u.startsWith('intent:'))location.href=u;else window.open(u,'_blank');
+}
+const receiptUrl=rid=>location.origin+location.pathname+'?r='+rid;
+function monthsText(items,pen){
+  const ms=items.filter(i=>i.month!=='0000-00').map(i=>i.month);const op=items.some(i=>i.month==='0000-00');
+  let s='';
+  if(ms.length===1)s=monLabel(ms[0]);
+  else if(ms.length>1){const a=ms[0],b=ms[ms.length-1];s=a.slice(0,4)===b.slice(0,4)?MON[+a.slice(5,7)-1]+' থেকে '+monLabel(b):monLabel(a)+' থেকে '+monLabel(b);}
+  if(op)s=s?'আগের বকেয়া ও '+s:'আগের বকেয়া';
+  if(pen>0)s=s?s+' (জরিমানাসহ)':'বিলম্ব জরিমানা';
+  return s||'ভাড়া';
+}
+function receiptMsg(p){
+  const r=p.r||{},t=tenantById(p.tenantId)||{name:r.tenant},u=unitById(p.unitId);
+  let bl='';if(r.dueAfter>0)bl='\nএখনও বাকি: '+money(r.dueAfter);else if(r.creditAfter>0)bl='\nঅগ্রিম জমা আছে: '+money(r.creditAfter);
+  return fill(tpl('receipt'),{নাম:t.name||'',ইউনিট:u?unitLabel(u):r.unit,বাড়ি:S.settings.houseName,মাস:monthsText(r.items||[],r.penalty),টাকা:money(p.amount),তারিখ:dateLabel(p.date),বাকি_লাইন:bl,লিংক:receiptUrl(p.receiptId)});
+}
+function reminderMsg(t){
+  const u=unitById(t.unitId);
+  return fill(tpl('reminder'),{নাম:t.name,ইউনিট:unitLabel(u),বাড়ি:S.settings.houseName,বকেয়া:money(Math.max(0,L(t).due)),শেষ_তারিখ:bn(S.settings.dueDay),জরিমানা_হার:money(S.settings.penaltyRate)});
+}
+
+/* ---------- নেভিগেশন ও শিট ---------- */
+const sheets=[];
+function go(v){S.view=v;history.pushState({v,s:0},'');render();window.scrollTo(0,0);}
+function tab(name){
+  const v={v:name};if(S.view.v===name){window.scrollTo({top:0,behavior:'smooth'});return;}
+  if(S.view.v==='home'&&name!=='home')history.pushState({v,s:0},'');else history.replaceState({v,s:0},'');
+  S.view=v;render();window.scrollTo(0,0);
+}
+function openSheet(html,onMount){
+  const el=document.createElement('div');el.className='sheet-wrap';
+  el.innerHTML=`<div class="sheet-bg" data-act="closeSheet"></div><div class="sheet"><div class="grip"></div>${html}</div>`;
+  $('#sheets').appendChild(el);sheets.push(el);
+  history.pushState({v:S.view,s:sheets.length},'');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('open')));
+  const sh=el.querySelector('.sheet');if(onMount)onMount(sh);return sh;
+}
+function closeSheet(){if(sheets.length)history.back();}
+function removeTopSheet(){const el=sheets.pop();if(el){el.classList.remove('open');setTimeout(()=>el.remove(),220);}}
+window.addEventListener('popstate',e=>{
+  const st=e.state||{v:{v:'home'},s:0};
+  while(sheets.length>(st.s||0))removeTopSheet();
+  if(JSON.stringify(st.v)!==JSON.stringify(S.view)){S.view=st.v;render();window.scrollTo(0,0);}
+});
+const sheetHead=t=>`<div class="sh-h"><b>${t}</b><button class="x" data-act="closeSheet" aria-label="বন্ধ">${ic('x')}</button></div>`;
+let toastT=0;
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200);}
+function copyText(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('কপি হয়েছে')).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('কপি হয়েছে');}catch(e){}a.remove();});}
+
+/* ---------- ফর্ম সহায়ক ---------- */
+const fld=(label,inner,hint)=>`<label class="fld"><span>${label}</span>${inner}${hint?`<em>${hint}</em>`:''}</label>`;
+const inp=(name,val,ph,attrs)=>`<input name="${name}" value="${esc(val==null?'':val)}" placeholder="${esc(ph||'')}" ${attrs||''}>`;
+const numInp=(name,val,ph)=>inp(name,(+val)?bn(val):'',ph||'০','inputmode="numeric" autocomplete="off"');
+function monthSel(name,sel,back,fwd){
+  back=back==null?36:back;fwd=fwd==null?6:fwd;const c=ym(todayStr());let o='',has=false;
+  for(let i=fwd;i>=-back;i--){const m=addMon(c,i);if(m===sel)has=true;o+=`<option value="${m}"${m===sel?' selected':''}>${monLabel(m)}</option>`;}
+  if(sel&&!has)o=`<option value="${sel}" selected>${monLabel(sel)}</option>`+o;
+  return `<select name="${name}">${o}</select>`;
+}
+const vals=el=>{const o={};el.querySelectorAll('[name]').forEach(i=>{o[i.name]=i.type==='checkbox'?i.checked:i.value.trim();});return o;};
+function segInit(sh){sh.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));g.dataset.val=b.dataset.v;g.dispatchEvent(new Event('change',{bubbles:true}));}));}
+const segHtml=(name,opts,sel,extra)=>`<div class="seg" data-seg="${name}" data-val="${esc(sel)}" ${extra||''}>${opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}" class="${v===sel?'on':''}">${l}</button>`).join('')}</div>`;
+
+/* =====================================================================
+   স্ক্রিন
+   ===================================================================== */
+const app=$('#app');
+let pendingRender=false;
+const typing=()=>{const a=document.activeElement;return a&&app.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName);};
+function refresh(){LC={};if(!S.loaded)return;if(typing()){pendingRender=true;return;}render();}
+app.addEventListener('focusout',()=>{if(pendingRender)setTimeout(()=>{if(pendingRender&&!typing()){pendingRender=false;render();}},80);});
+
+function render(){
+  if(!S.loaded){app.innerHTML='<div class="loading">তথ্য আনা হচ্ছে…</div>';return;}
+  LC={};pendingRender=false;
+  const v=S.view.v;let body='';
+  try{
+    if(v==='units')body=vUnits();
+    else if(v==='unit')body=vUnit(S.view.id);
+    else if(v==='tenant')body=vTenant(S.view.id);
+    else if(v==='pays')body=vPays();
+    else if(v==='msg')body=vMsg();
+    else if(v==='settings')body=vSettings();
+    else body=vHome();
+  }catch(e){console.error(e);body=`<div class="card">কিছু একটা সমস্যা হয়েছে। <button class="btn sm" data-act="tab" data-v="home">হোমে যান</button></div>`;}
+  const fab=['home','units','pays'].includes(v)?`<button class="fab" data-act="pay">${ic('plus',18)} টাকা জমা</button>`:'';
+  app.innerHTML=`<main class="main">${body}</main>${fab}${tabbar()}`;
+}
+function tabbar(){
+  const cur={unit:'units',tenant:'units'}[S.view.v]||S.view.v;
+  const T=[['home','home','হোম'],['units','building','ইউনিট'],['pays','wallet','জমা'],['msg','chat','মেসেজ'],['settings','gear','সেটিংস']];
+  return `<nav class="tabbar"><div class="in">${T.map(([k,i,l])=>`<button class="${cur===k?'on':''}" data-act="tab" data-v="${k}">${ic(i,22)}<span>${l}</span></button>`).join('')}</div></nav>`;
+}
+const monthBar=()=>`<div class="monthbar"><button data-act="mon" data-k="-1" aria-label="আগের মাস">${ic('left',18)}</button><b>${monLabel(S.month)}</b><button data-act="mon" data-k="1" aria-label="পরের মাস">${ic('right',18)}</button></div>`;
+
+/* ---- হোম / ড্যাশবোর্ড ---- */
+function vHome(){
+  const s=S.settings,M=S.month,units=sortedUnits();
+  let billed=0,paidM=0,occ=0;const st={};
+  units.forEach(u=>{const x=unitStatus(u,M);st[u.id]=x;if(x.t){occ++;if(x.b){billed+=x.b.principal;paidM+=x.b.principal-x.b.rem;}else{const c=chargeFor(u,M);billed+=c.rent+c.gas;}}});
+  const collected=payInMonth(M),dues=dueList(),totalDue=dues.reduce((a,d)=>a+d.L.overdue,0),penTot=dues.reduce((a,d)=>a+d.L.penDue,0);
+  const pct=billed?Math.min(100,Math.round(paidM/billed*100)):0;
+  const floors=[...new Set(units.map(u=>u.floor))].sort((a,b)=>b-a);
+  const Y=M.slice(0,4),yTot=S.payments.filter(p=>p.date.slice(0,4)===Y).reduce((a,p)=>a+(+p.amount||0),0),pyTot=S.payments.filter(p=>p.date.slice(0,4)===String(+Y-1)).reduce((a,p)=>a+(+p.amount||0),0);
+  const recent=[...S.payments].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,6);
+  return `
+  <div class="top"><div class="lft"><div class="logo">${ic('house',22)}</div><div><h1>${esc(s.houseName)}</h1><div class="sub">ভাড়া আদায়ের হিসাব</div></div></div></div>
+  ${monthBar()}
+  <div class="tiles">
+    <div class="tile"><div class="l">এই মাসে জমা</div><div class="v">${money(collected)}</div><div class="s">${bn(S.payments.filter(p=>ym(p.date)===M).length)}টি জমা</div></div>
+    <div class="tile"><div class="l">মাসের বিল</div><div class="v">${money(billed)}</div><div class="s">${bn(pct)}% আদায় হয়েছে</div></div>
+    <div class="tile due"><div class="l">মোট বকেয়া (আজ পর্যন্ত)</div><div class="v">${money(totalDue)}</div><div class="s">${bn(dues.length)} জন${penTot>0?' · জরিমানা '+money(penTot):''}</div></div>
+    <div class="tile"><div class="l">ভাড়া দেওয়া ইউনিট</div><div class="v">${bn(occ)}/${bn(units.length)}</div><div class="s">খালি ${bn(units.length-occ)}টি</div></div>
+  </div>
+  <div class="card"><div class="kv"><span class="mut small">${monLabel(M)} — বিল থেকে আদায়</span><b>${money(paidM)} / ${money(billed)}</b></div><div class="bar"><i style="width:${pct}%"></i></div></div>
+  <div class="sec-t"><span>তলা অনুযায়ী অবস্থা — ${monLabel(M)}</span></div>
+  <div class="card">
+    ${floors.map(f=>`<div class="floor"><div class="fl">${floorLabel(f)}</div><div class="chips">${units.filter(u=>u.floor===f).map(u=>{const x=st[u.id];let sm=ST_L[x.k];if(x.k==='part'||x.k==='due')sm=money(x.b.rem);return `<button class="uchip s-${x.k}" data-act="unit" data-id="${u.id}"><b>${esc(u.name)}</b><small>${x.t?esc(x.t.name.split(' ')[0])+' · ':''}${sm}</small></button>`;}).join('')}</div></div>`).join('')}
+    <div class="legend">${['ok','part','due','wait','vac'].map(k=>`<span><i style="background:var(--${ST_C[k]})"></i>${ST_L[k]}</span>`).join('')}</div>
+    <div class="small mut" style="margin-top:4px">অপেক্ষমান = ${bn(s.dueDay)} তারিখ পর্যন্ত সময় আছে</div>
+  </div>
+  <div class="sec-t"><span>বকেয়া তালিকা</span>${dues.length?`<button class="btn sm soft" data-act="msgDue">${ic('chat',16)} সবাইকে তাগাদা</button>`:''}</div>
+  <div class="card list">${dues.length?dues.map(({t,L:l})=>{const u=unitById(t.unitId);return `<div class="row tap" data-act="tenant" data-id="${t.id}"><div class="grow"><div class="t1">${esc(t.name)}</div><div class="t2">${unitLabel(u)}${t.endMonth&&t.endMonth<ym(todayStr())?' · চলে গেছেন':''}${l.lateDays>0?' · '+bn(l.lateDays)+' দিন দেরি':''}</div></div><div class="amt due-c">${money(l.overdue)}${l.penDue>0?`<small>জরিমানা ${money(l.penDue)}</small>`:''}</div><button class="icon-btn" data-act="remind" data-id="${t.id}" aria-label="WhatsApp">${ic('wa',19)}</button></div>`;}).join(''):`<div class="empty">${ic('check',18)} কারো বকেয়া নেই</div>`}</div>
+  <div class="sec-t"><span>গত ১২ মাসের আদায়</span></div>
+  <div class="card">${chart12(M)}<div class="kv" style="margin-top:8px"><span class="mut small">${bn(Y)} সালে মোট আদায়</span><b>${money(yTot)}</b></div>${pyTot?`<div class="kv"><span class="mut small">${bn(+Y-1)} সালে</span><span>${money(pyTot)}</span></div>`:''}</div>
+  <div class="sec-t"><span>সাম্প্রতিক জমা</span><button class="linkbtn" data-act="tab" data-v="pays">সব দেখুন</button></div>
+  <div class="card list">${recent.length?recent.map(payRow).join(''):'<div class="empty">এখনও কোনো জমা নেই</div>'}</div>`;
+}
+function chart12(M){
+  const ms=[];for(let i=11;i>=0;i--)ms.push(addMon(M,-i));
+  const col=ms.map(payInMonth),bil=ms.map(billedFor),mx=Math.max(1,...col,...bil);
+  const W=340,H=150,top=16,base=H-22,bw=W/12;let g='';
+  ms.forEach((m,i)=>{const x=i*bw+bw*.18,w=bw*.64,hb=bil[i]/mx*(base-top),hc=col[i]/mx*(base-top),on=m===M;
+    g+=`<rect x="${x}" y="${base-hb}" width="${w}" height="${hb}" rx="3" fill="#e4ece9"/>`;
+    g+=`<rect x="${x+w*.18}" y="${base-hc}" width="${w*.64}" height="${hc}" rx="2.5" fill="${on?'#2f6159':'#8fb5ad'}"/>`;
+    g+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle"${on?' style="fill:#2f6159;font-weight:600"':''}>${MONS[+m.slice(5,7)-1]}</text>`;});
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img">${g}</svg><div class="legend" style="margin-top:2px"><span><i style="background:#8fb5ad"></i>আদায়</span><span><i style="background:#e4ece9"></i>বিল</span></div>`;
+}
+function payRow(p){const t=tenantById(p.tenantId),u=unitById(p.unitId);return `<div class="row tap" data-act="payInfo" data-id="${p.id}"><div class="grow"><div class="t1">${esc(t?t.name:(p.r&&p.r.tenant)||'')}</div><div class="t2">${unitLabel(u)} · ${dateLabel(p.date)} · ${esc(p.method||'')}</div></div><div class="amt">${money(p.amount)}${+p.waive>0?`<small>মওকুফ ${money(p.waive)}</small>`:''}</div></div>`;}
+
+/* ---- ইউনিট তালিকা ---- */
+function vUnits(){
+  const units=sortedUnits(),floors=[...new Set(units.map(u=>u.floor))].sort((a,b)=>b-a),c=ym(todayStr());
+  return `<div class="top"><div><h1>ইউনিট ও ভাড়াটিয়া</h1><div class="sub">${bn(units.length)}টি ইউনিট · ${bn(units.filter(u=>tenantOf(u.id,c)).length)}টিতে ভাড়াটিয়া</div></div></div>
+  ${floors.map(f=>`<div class="sec-t"><span>${floorLabel(f)}</span></div><div class="card list">${units.filter(u=>u.floor===f).map(u=>{
+    const t=currentTenant(u.id),ch=chargeFor(u,c),l=t?L(t):null;
+    const right=t?(l.overdue>0?`<div class="amt due-c">${money(l.overdue)}<small>বকেয়া</small></div>`:`<div class="amt ok-c" style="font-weight:500">${ic('check',16)}<small>হালনাগাদ</small></div>`):'<span class="pill s-vac">খালি</span>';
+    return `<div class="row tap" data-act="unit" data-id="${u.id}"><div class="grow"><div class="t1">${unitLabel(u)}</div><div class="t2">${t?esc(t.name)+(t.startMonth>c?' · শুরু '+monLabel(t.startMonth):''):'ভাড়াটিয়া নেই'} · ${money(ch.rent+ch.gas)}/মাস</div></div>${right}</div>`;}).join('')}</div>`).join('')}`;
+}
+function vUnit(id){
+  const u=unitById(id);if(!u)return '<div class="empty">ইউনিট পাওয়া যায়নি</div>';
+  const t=currentTenant(u.id),past=S.tenants.filter(x=>x.unitId===u.id&&x!==t).sort((a,b)=>b.startMonth<a.startMonth?-1:1);
+  const ch=chargeFor(u,ym(todayStr()));
+  let h=`<div class="top"><div class="lft"><button class="icon-btn" data-act="back">${ic('back',18)}</button><div><h1>${unitLabel(u)}</h1><div class="sub">${floorLabel(u.floor)} · ভাড়া ${money(ch.rent)} + গ্যাস ${money(ch.gas)}</div></div></div><button class="icon-btn" data-act="unitEdit" data-id="${u.id}" aria-label="ভাড়া বদলান">${ic('edit',18)}</button></div>`;
+  if(t)h+=tenantPanel(t);
+  else h+=`<div class="card" style="text-align:center"><div class="mut" style="margin-bottom:10px">এই ইউনিট এখন খালি</div><button class="btn pri" data-act="addTenant" data-id="${u.id}">${ic('plus',18)} ভাড়াটিয়া যোগ করুন</button></div>`;
+  if(past.length)h+=`<div class="sec-t"><span>আগের ভাড়াটিয়া</span></div><div class="card list">${past.map(x=>{const l=L(x);return `<div class="row tap" data-act="tenant" data-id="${x.id}"><div class="grow"><div class="t1">${esc(x.name)}</div><div class="t2">${monLabel(x.startMonth)} – ${x.endMonth?monLabel(x.endMonth):''}</div></div>${l.overdue>0?`<div class="amt due-c">${money(l.overdue)}</div>`:''}</div>`;}).join('')}</div>`;
+  return h;
+}
+function vTenant(id){
+  const t=tenantById(id);if(!t)return '<div class="empty">পাওয়া যায়নি</div>';const u=unitById(t.unitId);
+  return `<div class="top"><div class="lft"><button class="icon-btn" data-act="back">${ic('back',18)}</button><div><h1>${esc(t.name)}</h1><div class="sub">${unitLabel(u)} · ${floorLabel(u?u.floor:0)}</div></div></div></div>${tenantPanel(t)}`;
+}
+function tenantPanel(t){
+  const l=L(t),T=todayStr(),c=ym(T),ended=t.endMonth&&t.endMonth<c,u=unitById(t.unitId),ch=chargeFor(u,c);
+  const pays=S.payments.filter(p=>p.tenantId===t.id).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.createdAt||0)-(a.createdAt||0));
+  const rows=[...l.bills].reverse().map(b=>{const paid=b.principal-b.rem,pe=penOf(b,b.clear||T);let k=b.principal<=0||b.rem<=0?'ok':b.rem<b.principal?'part':(!b.opening&&T<=b.due?'wait':'due');
+    return `<tr><td>${b.opening?'আগের বকেয়া':MONS[+b.month.slice(5,7)-1]+' '+bn(b.month.slice(2,4))}</td><td>${money(b.principal)}</td><td>${paid?money(paid):'—'}</td><td>${pe?money(pe):'—'}</td><td><span class="pill s-${k}">${ST_L[k]}</span></td></tr>`;}).join('');
+  return `
+  <div class="card">
+    <div class="hero"><div><div class="mut small">${l.due>0?'এখন পরিশোধযোগ্য':l.credit>0?'অগ্রিম জমা আছে':'হিসাব'}</div><div class="v ${l.overdue>0?'due-c':''}">${l.due>0?money(l.due):l.credit>0?money(l.credit):'সব পরিশোধিত'}</div></div>
+    ${!ended?`<div class="small mut" style="text-align:right">মাসিক<br><b style="color:var(--ink)">${money(ch.rent+ch.gas)}</b></div>`:''}</div>
+    ${l.due>0?`<div style="margin-top:8px" class="small">
+      ${l.prDue>0?`<div class="kv"><span class="mut">ভাড়া ও গ্যাস বাকি</span><span>${money(l.prDue)}</span></div>`:''}
+      ${l.penDue>0?`<div class="kv"><span class="mut">বিলম্ব জরিমানা${l.running?' (প্রতিদিন '+money(S.settings.penaltyRate)+' করে বাড়ছে)':''}</span><span class="due-c">${money(l.penDue)}</span></div>`:''}
+      ${l.overdue>0&&l.overdue<l.due?`<div class="kv"><span class="mut">এর মধ্যে মেয়াদ পেরিয়েছে</span><span>${money(l.overdue)}</span></div>`:''}
+    </div>`:''}
+    <div class="btns" style="margin-top:12px"><button class="btn pri" data-act="pay" data-tid="${t.id}">${ic('plus',18)} টাকা জমা</button><button class="btn soft" data-act="remind" data-id="${t.id}">${ic('wa',18)} তাগাদা</button>${t.phone?`<a class="btn" href="tel:${esc(toEn(t.phone))}" aria-label="কল">${ic('phone',18)}</a>`:''}</div>
+  </div>
+  <div class="card small">
+    <div class="kv"><span class="mut">নাম</span><b style="font-weight:500">${esc(t.name)}</b></div>
+    <div class="kv"><span class="mut">WhatsApp</span><span>${t.phone?bn(esc(t.phone)):'—'}</span></div>
+    ${t.phone2?`<div class="kv"><span class="mut">২য় নম্বর</span><span>${bn(esc(t.phone2))}</span></div>`:''}
+    ${t.org?`<div class="kv"><span class="mut">পেশা / প্রতিষ্ঠান</span><span>${esc(t.org)}</span></div>`:''}
+    ${t.members?`<div class="kv"><span class="mut">সদস্য</span><span>${bn(esc(t.members))} জন</span></div>`:''}
+    ${t.nid?`<div class="kv"><span class="mut">NID</span><span>${bn(esc(t.nid))}</span></div>`:''}
+    <div class="kv"><span class="mut">ভাড়া শুরু</span><span>${monLabel(t.startMonth)}${t.moveIn?' ('+dateLabel(t.moveIn)+')':''}</span></div>
+    ${+t.deposit?`<div class="kv"><span class="mut">জামানত</span><span>${money(t.deposit)}</span></div>`:''}
+    ${t.endMonth?`<div class="kv"><span class="mut">শেষ মাস</span><span>${monLabel(t.endMonth)}${t.leftDate?' ('+dateLabel(t.leftDate)+')':''}</span></div>`:''}
+    ${t.note?`<div class="kv"><span class="mut">নোট</span><span>${esc(t.note)}</span></div>`:''}
+    <div class="btns" style="margin-top:10px"><button class="btn sm" data-act="editTenant" data-id="${t.id}">${ic('edit',16)} তথ্য বদলান</button>${!t.endMonth?`<button class="btn sm" data-act="endTenant" data-id="${t.id}">${ic('logout',16)} বিদায়</button>`:''}${!pays.length?`<button class="btn sm danger" data-act="delTenant" data-id="${t.id}">${ic('trash',16)} মুছুন</button>`:''}</div>
+  </div>
+  <div class="sec-t"><span>মাসভিত্তিক হিসাব</span></div>
+  <div class="card" style="overflow-x:auto">${rows?`<table class="tbl"><thead><tr><th>মাস</th><th>বিল</th><th>জমা</th><th>জরিমানা</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="empty">এখনও কোনো বিল হয়নি</div>'}
+  ${l.penAcc>0?`<div class="small mut" style="margin-top:8px">মোট জরিমানা ${money(l.penAcc)} · পরিশোধ ${money(l.penPaid)}${l.penWaived?' · মওকুফ '+money(l.penWaived):''}</div>`:''}</div>
+  <div class="sec-t"><span>জমার ইতিহাস</span></div>
+  <div class="card list">${pays.length?pays.map(payRow).join(''):'<div class="empty">কোনো জমা নেই</div>'}</div>`;
+}
+
+/* ---- জমা তালিকা ---- */
+function vPays(){
+  const M=S.month,ps=S.payments.filter(p=>ym(p.date)===M).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.createdAt||0)-(a.createdAt||0));
+  const tot=ps.reduce((a,p)=>a+(+p.amount||0),0),by={};ps.forEach(p=>by[p.method]=(by[p.method]||0)+(+p.amount||0));
+  return `<div class="top"><div><h1>জমার তালিকা</h1><div class="sub">যেকোনো জমায় চেপে রশিদ আবার পাঠানো যাবে</div></div></div>${monthBar()}
+  <div class="card"><div class="hero"><div><div class="mut small">${monLabel(M)}-এ মোট জমা</div><div class="v">${money(tot)}</div></div><div class="small mut" style="text-align:right">${bn(ps.length)}টি জমা</div></div>
+  ${Object.keys(by).length?`<div class="small" style="margin-top:8px">${Object.entries(by).map(([k,v])=>`<div class="kv"><span class="mut">${esc(k)}</span><span>${money(v)}</span></div>`).join('')}</div>`:''}</div>
+  <div class="card list">${ps.length?ps.map(payRow).join(''):'<div class="empty">এই মাসে কোনো জমা নেই</div>'}</div>`;
+}
+
+/* ---- মেসেজ ---- */
+const MSG={type:'meeting',sel:null,f:{বিষয়:'',তারিখ:'',সময়:'',স্থান:''},text:{}};
+function msgList(){const c=ym(todayStr());return sortedUnits().map(u=>({u,t:tenantOf(u.id,c)}));}
+function msgDefaultSel(type){
+  const r=msgList().filter(x=>x.t);
+  if(type==='urgent')return new Set(r.filter(x=>L(x.t).overdue>0).map(x=>x.u.id));
+  if(type==='reminder')return new Set(r.filter(x=>L(x.t).due>0).map(x=>x.u.id));
+  return new Set(r.map(x=>x.u.id));
+}
+function msgVars(t,u){return {নাম:t.name,ইউনিট:unitLabel(u),বাড়ি:S.settings.houseName,বকেয়া:money(Math.max(0,L(t).due)),শেষ_তারিখ:bn(S.settings.dueDay),জরিমানা_হার:money(S.settings.penaltyRate),বিষয়:MSG.f.বিষয়,তারিখ:MSG.f.তারিখ?dateLabel(MSG.f.তারিখ):'',সময়:MSG.f.সময়,স্থান:MSG.f.স্থান};}
+const msgText=()=>MSG.text[MSG.type]!=null?MSG.text[MSG.type]:tpl(MSG.type);
+function loadQ(){try{return JSON.parse(localStorage.getItem('tn_q')||'null');}catch(e){return null;}}
+function saveQ(q){if(q)localStorage.setItem('tn_q',JSON.stringify(q));else localStorage.removeItem('tn_q');}
+function vMsg(){
+  const q=loadQ();
+  if(q)return vQueue(q);
+  if(!MSG.sel)MSG.sel=msgDefaultSel(MSG.type);
+  const list=msgList(),floors=[...new Set(list.map(x=>x.u.floor))].sort((a,b)=>b-a),ty=MSG.type;
+  const first=list.find(x=>x.t&&MSG.sel.has(x.u.id));
+  const fieldsH=ty==='meeting'?`<div class="row2">${fld('তারিখ',`<input type="date" data-mf="তারিখ" value="${esc(MSG.f.তারিখ)}">`)}${fld('সময়',`<input data-mf="সময়" value="${esc(MSG.f.সময়)}" placeholder="যেমন: বিকাল ৫টা">`)}</div>${fld('বিষয়',`<input data-mf="বিষয়" value="${esc(MSG.f.বিষয়)}" placeholder="যেমন: বাড়ির নিরাপত্তা ও পরিচ্ছন্নতা">`)}${fld('স্থান',`<input data-mf="স্থান" value="${esc(MSG.f.স্থান)}" placeholder="যেমন: নিচতলার গ্যারেজ">`)}`
+   :ty==='urgent'?fld('কোন তারিখের মধ্যে',`<input type="date" data-mf="তারিখ" value="${esc(MSG.f.তারিখ)}">`)
+   :ty==='notice'?fld('নোটিশের বিষয়বস্তু',`<textarea data-mf="বিষয়" style="min-height:90px" placeholder="যেমন: আগামী শুক্রবার সকাল ১০টা থেকে ২টা পর্যন্ত পানির লাইন বন্ধ থাকবে।">${esc(MSG.f.বিষয়)}</textarea>`):'';
+  return `<div class="top"><div><h1>মেসেজ পাঠান</h1><div class="sub">বাছাই করা ইউনিটে একে একে WhatsApp খুলবে</div></div></div>
+  <div class="card">
+    <div class="fld"><span>মেসেজের ধরন</span>${segHtml('mtype',[['meeting','সভার নোটিশ'],['urgent','জরুরি ভাড়া আদায়'],['reminder','বকেয়া স্মরণ'],['notice','সাধারণ নোটিশ']],ty,'data-mtype')}</div>
+    ${fieldsH}
+    ${fld('মেসেজ',`<textarea data-mtext>${esc(msgText())}</textarea>`,`{নাম}, {ইউনিট}, {বকেয়া} প্রত্যেকের জন্য নিজে থেকে বসে যাবে · <button type="button" class="linkbtn" data-act="msgReset">খসড়া আবার আনুন</button>`)}
+  </div>
+  <div class="sec-t"><span>কাকে পাঠাবেন — ${bn(MSG.sel.size)} জন বাছাই</span></div>
+  <div class="card">
+    <div class="btns" style="margin-bottom:6px"><button class="btn sm" data-act="msgPick" data-k="all">সবাই</button><button class="btn sm" data-act="msgPick" data-k="due">শুধু বকেয়াদার</button><button class="btn sm" data-act="msgPick" data-k="none">কাউকে না</button></div>
+    ${floors.map(f=>`<div class="selfloor"><button class="fl" data-act="msgFloor" data-f="${f}">${floorLabel(f)}</button><div class="chips">${list.filter(x=>x.u.floor===f).map(x=>`<button class="selchip ${MSG.sel.has(x.u.id)?'on':''}" data-act="msgToggle" data-id="${x.u.id}" ${x.t?'':'disabled'}>${esc(x.u.name)}<small>${x.t?esc(x.t.name.split(' ')[0]):'খালি'}</small></button>`).join('')}</div></div>`).join('')}
+  </div>
+  <div class="sec-t"><span>দেখতে যেমন হবে${first?' — '+esc(first.t.name):''}</span></div>
+  <div class="card"><div class="preview" id="mprev">${first?esc(fill(msgText(),msgVars(first.t,first.u))):'কাউকে বাছাই করা হয়নি'}</div></div>
+  <button class="btn pri block" data-act="msgStart" ${MSG.sel.size?'':'disabled'}>${ic('wa',18)} পাঠানো শুরু করুন (${bn(MSG.sel.size)} জন)</button>`;
+}
+function vQueue(q){
+  const done=q.items.filter(i=>i.sent).length,next=q.items.findIndex(i=>!i.sent);
+  return `<div class="top"><div><h1>${esc(TPL_INFO[q.type]||'মেসেজ')}</h1><div class="sub">${bn(done)}/${bn(q.items.length)} জনকে পাঠানো হয়েছে</div></div></div>
+  <div class="bar" style="margin:0 0 12px"><i style="width:${q.items.length?done/q.items.length*100:0}%"></i></div>
+  ${next>=0?`<button class="btn pri block" data-act="qSend" data-i="${next}" style="margin-bottom:12px">${ic('wa',18)} পরেরটা পাঠান — ${esc(q.items[next].unit)}, ${esc(q.items[next].name)}</button>`:`<div class="card" style="text-align:center"><div class="done-ic">${ic('check',28)}</div>সবাইকে পাঠানো হয়েছে</div>`}
+  <div class="card list">${q.items.map((it,i)=>`<div class="row qrow ${it.sent?'sent':''}"><div class="grow"><div class="t1">${esc(it.unit)} · ${esc(it.name)}</div><div class="t2">${it.sent?'পাঠানো হয়েছে':'বাকি'}</div></div>${it.phone2?`<button class="btn sm" data-act="qSend" data-i="${i}" data-two="1">২য়</button>`:''}<button class="btn sm ${it.sent?'':'soft'}" data-act="qSend" data-i="${i}">${it.sent?ic('check',16):ic('wa',16)} ${it.sent?'আবার':'পাঠান'}</button></div>`).join('')}</div>
+  <button class="btn block" data-act="qEnd">${next>=0?'বন্ধ করুন':'শেষ — নতুন মেসেজ'}</button>`;
+}
+
+/* ---- সেটিংস ---- */
+function vSettings(){
+  const s=S.settings,setRow=(act,icon,t1,t2,extra)=>`<button class="set-row" data-act="${act}" ${extra||''}>${ic(icon,20)}<div class="grow"><div class="t1">${t1}</div>${t2?`<div class="t2">${t2}</div>`:''}</div><span class="chev">${ic('right',16)}</span></button>`;
+  return `<div class="top"><div><h1>সেটিংস</h1><div class="sub">${esc(s.houseName)} · সংস্করণ ${bn(VERSION)}</div></div></div>
+  <div class="sec-t"><span>অ্যাপ</span></div>
+  <div class="card" style="padding:2px 14px">
+    ${setRow('install','install','হোমস্ক্রিনে অ্যাপ নামান',isStandalone()?'অ্যাপ হিসেবে চালু আছে ✓':'মোবাইল ও কম্পিউটারে আইকন বসবে')}
+    ${setRow('copyApp','link','অ্যাপের লিংক কপি','অন্য ডিভাইসে খুলে লগইন করুন')}
+  </div>
+  <div class="sec-t"><span>বাড়ি</span></div>
+  <div class="card" style="padding:2px 14px">
+    ${setRow('house','house','বাড়ির তথ্য ও যোগাযোগ নম্বর',(s.waNumber?'WhatsApp '+bn(esc(s.waNumber)):'WhatsApp নম্বর দেওয়া হয়নি')+(s.address?' · '+esc(s.address):''))}
+    ${setRow('rules','rule','ভাড়ার নিয়ম',`${bn(s.dueDay)} তারিখের মধ্যে · পরে প্রতিদিন ${money(s.penaltyRate)} জরিমানা`)}
+    ${setRow('unitsSet','building','ইউনিট, ভাড়া ও গ্যাস বিল',bn(s.units.length)+'টি ইউনিট')}
+    ${setRow('bulkGas','flame','গ্যাস বিল একসাথে বদলান','সরকারি রেট বাড়লে')}
+  </div>
+  <div class="sec-t"><span>WhatsApp</span></div>
+  <div class="card" style="padding:2px 14px">
+    ${Object.keys(TPL_INFO).map(k=>setRow('tplEdit','chat','খসড়া: '+TPL_INFO[k],'',`data-k="${k}"`)).join('')}
+    ${setRow('waApp','wa','কোন WhatsApp দিয়ে পাঠাবেন',{auto:'স্বয়ংক্রিয়',wa:'WhatsApp',w4b:'WhatsApp Business'}[s.waApp||'auto'])}
+  </div>
+  <div class="sec-t"><span>হিসাব ও ব্যাকআপ</span></div>
+  <div class="card" style="padding:2px 14px">
+    ${setRow('csvPays','download','জমার তালিকা Excel-এ নামান','সব জমা, তারিখসহ')}
+    ${setRow('csvDue','download','বকেয়া তালিকা Excel-এ নামান','')}
+    ${setRow('backup','download','ব্যাকআপ ফাইল নামান','')}
+    ${setRow('restore','upload','ব্যাকআপ ফাইল থেকে ফেরত আনুন','')}
+    ${LOCAL?'':setRow('cloudBk','cloud','ক্লাউড ব্যাকআপ','প্রতিদিন নিজে থেকে হয় · শেষ ৭ দিনের থাকে')}
+  </div>
+  <div class="sec-t"><span>অ্যাকাউন্ট</span></div>
+  <div class="card" style="padding:2px 14px">
+    ${LOCAL?`<div class="set-row" style="cursor:default">${ic('user',20)}<div class="grow"><div class="t1">লোকাল মোড</div><div class="t2">তথ্য শুধু এই ডিভাইসে থাকছে। Firebase যুক্ত হলে সব ডিভাইসে মিলবে ও ভাড়াটিয়া রশিদ খুলতে পারবেন।</div></div></div>`
+      :setRow('logout','logout','লগআউট',esc(S.user&&S.user.email||''))}
+  </div>
+  <div class="small mut" style="text-align:center;margin-top:16px">তাজ নীড় · ভাড়া আদায় · v${bn(VERSION)}</div>`;
+}
+
+/* =====================================================================
+   শিট / ফর্ম
+   ===================================================================== */
+function tenantOptions(sel){
+  const c=ym(todayStr());
+  const cur=sortedUnits().map(u=>({u,t:currentTenant(u.id)})).filter(x=>x.t);
+  const ex=S.tenants.filter(t=>t.endMonth&&t.endMonth<c&&L(t).due>0);
+  return cur.map(({u,t})=>`<option value="${t.id}"${t.id===sel?' selected':''}>${esc(unitLabel(u))} — ${esc(t.name)}</option>`).join('')+
+    (ex.length?`<optgroup label="আগের ভাড়াটিয়া (বকেয়া আছে)">${ex.map(t=>`<option value="${t.id}"${t.id===sel?' selected':''}>${esc(unitLabel(unitById(t.unitId)))} — ${esc(t.name)}</option>`).join('')}</optgroup>`:'');
+}
+function openPay(tid){
+  const T=todayStr();let touched=false;
+  openSheet(`${sheetHead('টাকা জমা')}<div class="sh-b">
+    ${fld('ইউনিট / ভাড়াটিয়া',`<select name="tid"><option value="">— বাছাই করুন —</option>${tenantOptions(tid)}</select>`)}
+    <div class="row2">${fld('তারিখ',`<input type="date" name="date" value="${T}" max="${T}">`)}${fld('টাকার পরিমাণ',numInp('amount','','০'))}</div>
+    <div class="fld"><span>মাধ্যম</span>${segHtml('method',METHODS.map(m=>[m,m]),METHODS[0])}</div>
+    <div data-wbox style="display:none">${fld('জরিমানা মওকুফ',numInp('waive','','০'),'<button type="button" class="linkbtn" data-wfull>পুরো জরিমানা মওকুফ করুন</button>')}</div>
+    ${fld('নোট (ঐচ্ছিক)',inp('note','',''))}
+    <div class="calc" data-calc></div>
+  </div><div class="sh-f"><button class="btn pri block" data-save>${ic('check',18)} জমা করুন</button></div>`,sh=>{
+    segInit(sh);
+    const $s=q=>sh.querySelector(q),get=()=>({t:tenantById($s('[name=tid]').value),date:$s('[name=date]').value||T,amount:num($s('[name=amount]').value),waive:num($s('[name=waive]').value)});
+    const upd=()=>{
+      const v=get(),c=$s('[data-calc]');
+      if(!v.t){c.innerHTML='<div class="mut small">ইউনিট বাছাই করুন</div>';$s('[data-wbox]').style.display='none';return;}
+      const L0=ledger(v.t,v.date);
+      if(!touched){const pay=Math.max(0,Math.round(L0.due-Math.min(v.waive,L0.penDue)));$s('[name=amount]').value=pay>0?bn(pay):'';v.amount=pay;}
+      $s('[data-wbox]').style.display=L0.penDue>0?'':'none';
+      const L1=ledger(v.t,v.date,{id:'_n',date:v.date,amount:v.amount,waive:L0.penDue>0?v.waive:0,createdAt:9e15}),a=L1.allocs._n;
+      let h=`<h4>${dateLabel(v.date)} পর্যন্ত হিসাব</h4>`;
+      if(L0.prDue>0)h+=`<div class="kv"><span>ভাড়া ও গ্যাস বাকি</span><span>${money(L0.prDue)}</span></div>`;
+      if(L0.penDue>0)h+=`<div class="kv"><span>বিলম্ব জরিমানা</span><span class="due-c">${money(L0.penDue)}</span></div>`;
+      if(L0.credit>0)h+=`<div class="kv"><span>আগের অগ্রিম</span><span>${money(L0.credit)}</span></div>`;
+      h+=`<div class="kv tot"><span>মোট পরিশোধযোগ্য</span><span>${money(Math.max(0,L0.due))}</span></div>`;
+      if(v.amount>0||a.waived>0){
+        h+=`<h4>এই জমা যেখানে যাবে</h4>`;
+        a.items.forEach(i=>h+=`<div class="kv"><span>${monLabel(i.month)}${partLbl(i)}</span><span>${money(i.amount)}</span></div>`);
+        if(a.penalty)h+=`<div class="kv"><span>জরিমানা</span><span>${money(a.penalty)}</span></div>`;
+        if(a.waived)h+=`<div class="kv"><span>জরিমানা মওকুফ</span><span>${money(a.waived)}</span></div>`;
+        if(a.advance)h+=`<div class="kv"><span>অগ্রিম জমা</span><span>${money(a.advance)}</span></div>`;
+        h+=`<div class="kv tot"><span>জমার পর</span><span class="${L1.due>0?'due-c':'ok-c'}">${L1.due>0?money(L1.due)+' বাকি':L1.credit>0?money(L1.credit)+' অগ্রিম':'সব পরিশোধিত ✓'}</span></div>`;
+      }
+      c.innerHTML=h;
+    };
+    sh.addEventListener('input',e=>{if(e.target.name==='amount')touched=true;upd();});
+    sh.addEventListener('change',e=>{if(e.target.name==='tid'){touched=false;$s('[name=waive]').value='';}if(e.target.name==='date'&&!touched)$s('[name=waive]').value='';upd();});
+    $s('[data-wfull]').onclick=()=>{const v=get();if(v.t){$s('[name=waive]').value=bn(Math.round(ledger(v.t,v.date).penDue));upd();}};
+    $s('[data-save]').onclick=()=>{
+      const v=get();if(!v.t){toast('ইউনিট বাছাই করুন');return;}
+      const L0=ledger(v.t,v.date),waive=L0.penDue>0?Math.min(v.waive,L0.penDue):0;
+      if(v.amount<=0&&waive<=0){toast('টাকার পরিমাণ লিখুন');return;}
+      if(v.date>T){toast('ভবিষ্যতের তারিখ দেওয়া যাবে না');return;}
+      const seq=(+S.settings.receiptSeq||0)+1,u=unitById(v.t.unitId);
+      const pay={id:uid(),tenantId:v.t.id,unitId:v.t.unitId,date:v.date,amount:v.amount,waive,method:$s('[data-seg=method]').dataset.val||METHODS[0],note:$s('[name=note]').value.trim(),receiptId:uid(),receiptNo:seq,createdAt:Date.now()};
+      const L1=ledger(v.t,v.date,pay),a=L1.allocs[pay.id];
+      pay.r={no:seq,house:S.settings.houseName,address:S.settings.address||'',wa:S.settings.waNumber||'',owner:S.settings.ownerName||'',unit:unitLabel(u),floor:floorLabel(u.floor),tenant:v.t.name,date:v.date,amount:v.amount,method:pay.method,note:pay.note,
+        items:a.items.map(i=>({month:i.month,amount:i.amount,rent:i.rent,gas:i.gas,principal:i.principal,full:i.full})),penalty:a.penalty,waived:a.waived,advance:a.advance,dueAfter:Math.max(0,Math.round(L1.due)),creditAfter:Math.round(L1.credit)};
+      Data.receipt(pay.receiptId,{j:JSON.stringify(pay.r),cancelled:false,at:Date.now()});
+      S.settings={...S.settings,receiptSeq:seq};
+      Data.put('payments',pay);
+      Data.settings(S.settings);
+      showPaid(sh,pay);
+    };
+    upd();
+  });
+}
+function showPaid(sh,p){
+  const t=tenantById(p.tenantId)||{name:p.r.tenant};
+  sh.innerHTML=`<div class="grip"></div>${sheetHead('জমা হয়েছে')}<div class="sh-b" style="text-align:center">
+    <div class="done-ic">${ic('check',28)}</div>
+    <div style="font-size:22px;font-weight:600">${money(p.amount)}</div>
+    <div class="mut">${esc(t.name)} · ${esc(p.r.unit)} · রশিদ নং ${bn(p.receiptNo)}</div>
+    <div class="small" style="margin:6px 0 16px">${p.r.dueAfter>0?'<span class="due-c">এখনও বাকি '+money(p.r.dueAfter)+'</span>':p.r.creditAfter>0?'অগ্রিম জমা '+money(p.r.creditAfter):'<span class="ok-c">সব পরিশোধিত</span>'}</div>
+    <button class="btn pri block" data-w1>${ic('wa',18)} WhatsApp-এ রশিদ পাঠান</button>
+    ${t.phone2?`<button class="btn block soft" style="margin-top:8px" data-w2>${ic('wa',18)} ২য় নম্বরে পাঠান</button>`:''}
+    <div class="btns" style="margin-top:8px"><button class="btn" data-view>${ic('receipt',18)} রশিদ দেখুন</button><button class="btn" data-copy>${ic('copy',18)} লিংক কপি</button></div>
+  </div><div class="sh-f"><button class="btn block" data-act="closeSheet">বন্ধ করুন</button></div>`;
+  wirePayBtns(sh,p);
+}
+function wirePayBtns(sh,p){
+  const t=tenantById(p.tenantId)||{};
+  const q=s=>sh.querySelector(s);
+  if(q('[data-w1]'))q('[data-w1]').onclick=()=>openWA(t.phone,receiptMsg(p));
+  if(q('[data-w2]'))q('[data-w2]').onclick=()=>openWA(t.phone2,receiptMsg(p));
+  if(q('[data-view]'))q('[data-view]').onclick=()=>window.open(receiptUrl(p.receiptId),'_blank');
+  if(q('[data-copy]'))q('[data-copy]').onclick=()=>copyText(receiptUrl(p.receiptId));
+}
+function openPayInfo(id){
+  const p=S.payments.find(x=>x.id===id);if(!p)return;const t=tenantById(p.tenantId)||{},r=p.r||{};
+  openSheet(`${sheetHead('রশিদ নং '+bn(p.receiptNo||''))}<div class="sh-b">
+    <div class="card small">
+      <div class="kv"><span class="mut">ভাড়াটিয়া</span><b style="font-weight:500">${esc(t.name||r.tenant)}</b></div>
+      <div class="kv"><span class="mut">ইউনিট</span><span>${esc(r.unit||unitLabel(unitById(p.unitId)))}</span></div>
+      <div class="kv"><span class="mut">তারিখ</span><span>${dateLabel(p.date)}</span></div>
+      <div class="kv"><span class="mut">মাধ্যম</span><span>${esc(p.method)}</span></div>
+      ${(r.items||[]).map(i=>`<div class="kv"><span class="mut">${monLabel(i.month)}${partLbl(i)}</span><span>${money(i.amount)}</span></div>`).join('')}
+      ${r.penalty?`<div class="kv"><span class="mut">জরিমানা</span><span>${money(r.penalty)}</span></div>`:''}
+      ${r.waived?`<div class="kv"><span class="mut">জরিমানা মওকুফ</span><span>${money(r.waived)}</span></div>`:''}
+      ${r.advance?`<div class="kv"><span class="mut">অগ্রিম</span><span>${money(r.advance)}</span></div>`:''}
+      <div class="kv tot"><span>মোট জমা</span><span>${money(p.amount)}</span></div>
+      ${p.note?`<div class="kv"><span class="mut">নোট</span><span>${esc(p.note)}</span></div>`:''}
+    </div>
+    <button class="btn pri block" data-w1>${ic('wa',18)} WhatsApp-এ রশিদ পাঠান</button>
+    ${t.phone2?`<button class="btn block soft" style="margin-top:8px" data-w2>${ic('wa',18)} ২য় নম্বরে পাঠান</button>`:''}
+    <div class="btns" style="margin-top:8px"><button class="btn" data-view>${ic('receipt',18)} রশিদ দেখুন</button><button class="btn" data-copy>${ic('copy',18)} লিংক কপি</button></div>
+    <button class="btn block danger" style="margin-top:16px" data-del>${ic('trash',18)} এই জমা মুছুন</button>
+  </div>`,sh=>{
+    wirePayBtns(sh,p);
+    sh.querySelector('[data-del]').onclick=()=>{if(!confirm('এই জমাটি মুছে ফেলবেন? ভাড়াটিয়ার কাছে পাঠানো রশিদে "বাতিল" দেখাবে।'))return;Data.del('payments',p.id);Data.receipt(p.receiptId,{cancelled:true});closeSheet();toast('জমা মুছে ফেলা হয়েছে');};
+  });
+}
+function openTenantForm(t,unitId){
+  const isNew=!t;t=t||{};const u=unitById(isNew?unitId:t.unitId),c=ym(todayStr()),ch=chargeFor(u,c);
+  openSheet(`${sheetHead(isNew?'নতুন ভাড়াটিয়া — '+esc(unitLabel(u)):'তথ্য বদলান')}<div class="sh-b">
+    ${fld('নাম *',inp('name',t.name,'ভাড়াটিয়ার নাম'))}
+    <div class="row2">${fld('WhatsApp নম্বর',inp('phone',t.phone,'০১৭xxxxxxxx','inputmode="tel"'))}${fld('২য় নম্বর',inp('phone2',t.phone2,'ঐচ্ছিক','inputmode="tel"'))}</div>
+    ${isNew?`<div class="row2">${fld('মাসিক ভাড়া',numInp('rent',ch.rent,'০'))}${fld('গ্যাস বিল (মাসিক)',numInp('gas',ch.gas,'০'))}</div>
+    <div class="row2">${fld('প্রথম বিলের মাস',monthSel('startMonth',c))}${fld('ওঠার তারিখ',`<input type="date" name="moveIn" value="${todayStr()}">`)}</div>
+    ${fld('আগের বকেয়া',numInp('openingDue','','০'),'এই অ্যাপ শুরুর আগের কোনো পাওনা থাকলে')}`
+    :`<div class="row2">${fld('প্রথম বিলের মাস',monthSel('startMonth',t.startMonth))}${fld('ওঠার তারিখ',`<input type="date" name="moveIn" value="${esc(t.moveIn||'')}">`)}</div>
+    ${fld('আগের বকেয়া',numInp('openingDue',t.openingDue,'০'))}`}
+    <div class="row2">${fld('জামানত (অ্যাডভান্স)',numInp('deposit',t.deposit,'০'))}${fld('সদস্য সংখ্যা',numInp('members',t.members,'ঐচ্ছিক'))}</div>
+    ${fld('পেশা / প্রতিষ্ঠান',inp('org',t.org,'ঐচ্ছিক'))}
+    ${fld('জাতীয় পরিচয়পত্র নম্বর',inp('nid',t.nid,'ঐচ্ছিক','inputmode="numeric"'))}
+    ${fld('নোট',inp('note',t.note,'ঐচ্ছিক'))}
+    ${!isNew?'<div class="note">ভাড়া বা গ্যাস বিল বদলাতে ইউনিটের পাতায় উপরের ✎ বোতাম চাপুন।</div>':''}
+  </div><div class="sh-f"><button class="btn pri block" data-save>${ic('check',18)} সংরক্ষণ করুন</button></div>`,sh=>{
+    sh.querySelector('[data-save]').onclick=()=>{
+      const v=vals(sh);if(!v.name){toast('নাম লিখুন');return;}
+      const o={...t,id:t.id||uid(),unitId:u.id,name:v.name,phone:toEn(v.phone),phone2:toEn(v.phone2),startMonth:v.startMonth,moveIn:v.moveIn||'',openingDue:num(v.openingDue),deposit:num(v.deposit),members:num(v.members)||'',org:v.org,nid:toEn(v.nid),note:v.note,endMonth:t.endMonth||'',createdAt:t.createdAt||Date.now()};
+      if(isNew){
+        const other=S.tenants.find(x=>x.unitId===u.id&&(!x.endMonth||x.endMonth>=o.startMonth));
+        if(other){toast('এই ইউনিটে এখনও '+other.name+' আছেন — আগে বিদায় দিন');return;}
+        setCharge(u,o.startMonth,{rent:num(v.rent),gas:num(v.gas)},true);
+      }
+      Data.put('tenants',o);closeSheet();toast('সংরক্ষিত হয়েছে');
+    };
+  });
+}
+/* ইউনিটের ভাড়া/গ্যাস রেট: from মাস থেকে কার্যকর। replaceLater=true হলে পরের সব রেট মুছে নতুনটা বসে। */
+function setCharge(u,from,patch,replaceLater){
+  const units=S.settings.units.map(x=>{
+    if(x.id!==u.id)return x;
+    const cur=chargeFor(x,from);let h=(x.hist||[]).filter(e=>replaceLater?e.from<from:e.from!==from);
+    if(!replaceLater)h=h.map(e=>e.from>from?{...e,...patch}:e);
+    h.push({from,rent:patch.rent!=null?patch.rent:cur.rent,gas:patch.gas!=null?patch.gas:cur.gas});
+    return {...x,hist:h.sort((a,b)=>a.from<b.from?-1:1)};
+  });
+  Data.settings({...S.settings,units});
+}
+function openEndTenant(t){
+  const c=ym(todayStr());
+  openSheet(`${sheetHead('ভাড়াটিয়া বিদায় — '+esc(t.name))}<div class="sh-b">
+    ${fld('শেষ বিলের মাস',monthSel('endMonth',c,24,2),'এই মাস পর্যন্ত ভাড়া ধরা হবে, পরের মাস থেকে ইউনিট খালি')}
+    ${fld('চলে যাওয়ার তারিখ',`<input type="date" name="leftDate" value="${todayStr()}">`)}
+    <div class="calc" data-calc></div>
+  </div><div class="sh-f"><button class="btn pri block" data-save>বিদায় নিশ্চিত করুন</button></div>`,sh=>{
+    const upd=()=>{const em=sh.querySelector('[name=endMonth]').value,l=ledger({...t,endMonth:em});sh.querySelector('[data-calc]').innerHTML=`<div class="kv"><span>শেষ হিসাবে পরিশোধযোগ্য</span><b>${l.due>0?money(l.due):l.credit>0?'অগ্রিম '+money(l.credit):'কিছু নেই'}</b></div>${+t.deposit?`<div class="kv"><span>জামানত জমা আছে</span><span>${money(t.deposit)}</span></div><div class="small mut">জামানত থেকে কেটে নিলে "টাকা জমা"-তে নোটে "জামানত থেকে" লিখে জমা করুন।</div>`:''}`;};
+    sh.addEventListener('change',upd);upd();
+    sh.querySelector('[data-save]').onclick=()=>{const v=vals(sh);if(v.endMonth<t.startMonth){toast('শেষ মাস শুরুর মাসের আগে হতে পারে না');return;}Data.put('tenants',{...t,endMonth:v.endMonth,leftDate:v.leftDate});closeSheet();toast('বিদায় সম্পন্ন');};
+  });
+}
+function openUnitEdit(u){
+  const isNew=!u;const c=ym(todayStr());u=u||{id:uid(8),floor:2,type:'flat',name:'',hist:[]};const ch=chargeFor(u,c);
+  const used=S.tenants.some(t=>t.unitId===u.id);
+  openSheet(`${sheetHead(isNew?'নতুন ইউনিট':esc(unitLabel(u)))}<div class="sh-b">
+    <div class="row2">${fld('নাম',inp('name',u.name,'যেমন: ২-ক'))}${fld('তলা',`<select name="floor">${[1,2,3,4,5,6,7,8,9,10].map(f=>`<option value="${f}"${f===u.floor?' selected':''}>${floorLabel(f)}</option>`).join('')}</select>`)}</div>
+    <div class="fld"><span>ধরন</span>${segHtml('type',[['flat','ফ্ল্যাট'],['shop','দোকান']],u.type)}</div>
+    <div class="row2">${fld('মাসিক ভাড়া',numInp('rent',ch.rent,'০'))}${fld('গ্যাস বিল',numInp('gas',ch.gas,'০'))}</div>
+    ${fld('নতুন ভাড়া/গ্যাস কোন মাস থেকে',monthSel('from',c,24,6),'আগের মাসগুলোর হিসাব আগের রেটেই থাকবে')}
+    ${!isNew&&u.hist&&u.hist.length>1?`<div class="calc small"><h4>রেটের ইতিহাস</h4>${[...u.hist].reverse().map(e=>`<div class="kv"><span>${monLabel(e.from)} থেকে</span><span>${money(e.rent)} + ${money(e.gas)}</span></div>`).join('')}</div>`:''}
+    ${!isNew&&!used?`<button class="btn block danger" style="margin-top:14px" data-del>${ic('trash',18)} ইউনিট মুছুন</button>`:''}
+  </div><div class="sh-f"><button class="btn pri block" data-save>${ic('check',18)} সংরক্ষণ করুন</button></div>`,sh=>{
+    segInit(sh);
+    sh.querySelector('[data-save]').onclick=()=>{
+      const v=vals(sh);if(!v.name){toast('নাম লিখুন');return;}
+      const type=sh.querySelector('[data-seg=type]').dataset.val,rent=num(v.rent),gas=num(v.gas);
+      const nu={...u,name:v.name,floor:+v.floor,type};
+      if(isNew)nu.hist=[{from:v.from,rent,gas}];
+      S.settings={...S.settings,units:S.settings.units.filter(x=>x.id!==u.id).concat([nu])};
+      const cur=chargeFor(nu,v.from);
+      if(!isNew&&(cur.rent!==rent||cur.gas!==gas))setCharge(nu,v.from,{rent,gas},false);
+      else Data.settings(S.settings);
+      closeSheet();toast('সংরক্ষিত হয়েছে');
+    };
+    const d=sh.querySelector('[data-del]');if(d)d.onclick=()=>{if(!confirm('ইউনিটটি মুছে ফেলবেন?'))return;Data.settings({...S.settings,units:S.settings.units.filter(x=>x.id!==u.id)});closeSheet();if(S.view.v==='unit')setTimeout(()=>history.back(),50);};
+  });
+}
+function openUnitsSet(){
+  const sh=openSheet(`${sheetHead('ইউনিট, ভাড়া ও গ্যাস')}<div class="sh-b"><div data-ulist></div>
+  <button class="btn block" data-add>${ic('plus',18)} নতুন ইউনিট যোগ করুন</button></div>`,sh=>{
+    sh.addEventListener('click',e=>{const r=e.target.closest('[data-uedit]');if(r)openUnitEdit(unitById(r.dataset.uedit));if(e.target.closest('[data-add]'))openUnitEdit(null);});
+  });
+  const fillList=()=>{const el=sh.querySelector('[data-ulist]');if(!el||!el.isConnected)return;el.innerHTML=`<div class="card list" style="padding:2px 14px">${sortedUnits().map(u=>{const ch=chargeFor(u,ym(todayStr()));return `<div class="row tap" data-uedit="${u.id}"><div class="grow"><div class="t1">${esc(unitLabel(u))}</div><div class="t2">${floorLabel(u.floor)}</div></div><div class="amt" style="font-weight:500">${money(ch.rent)}<small>গ্যাস ${money(ch.gas)}</small></div></div>`;}).join('')}</div>`;};
+  fillList();sheetRefreshers.push(fillList);
+}
+const sheetRefreshers=[];
+function openBulkGas(){
+  const c=ym(todayStr()),list=sortedUnits();
+  openSheet(`${sheetHead('গ্যাস বিল একসাথে বদলান')}<div class="sh-b">
+    <div class="row2">${fld('নতুন গ্যাস বিল (মাসিক)',numInp('gas','','যেমন ১০৮০'))}${fld('কোন মাস থেকে',monthSel('from',addMon(c,1),12,6))}</div>
+    <div class="fld"><span>কোন ইউনিটে (বাছাই বদলাতে চাপুন)</span><div class="chips">${list.map(u=>`<button type="button" class="selchip ${u.type==='flat'?'on':''}" data-g="${u.id}">${esc(u.name)}<small>এখন ${money(chargeFor(u,c).gas)}</small></button>`).join('')}</div></div>
+    <div class="note">আগের মাসগুলোর হিসাব আগের রেটেই থাকবে।</div>
+  </div><div class="sh-f"><button class="btn pri block" data-save>${ic('check',18)} বদলান</button></div>`,sh=>{
+    sh.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)b.classList.toggle('on');});
+    sh.querySelector('[data-save]').onclick=()=>{
+      const v=vals(sh),gas=num(v.gas),ids=[...sh.querySelectorAll('[data-g].on')].map(b=>b.dataset.g);
+      if(!v.gas){toast('গ্যাস বিলের পরিমাণ লিখুন');return;}if(!ids.length){toast('ইউনিট বাছাই করুন');return;}
+      const units=S.settings.units.map(x=>{if(!ids.includes(x.id))return x;const cur=chargeFor(x,v.from);let h=(x.hist||[]).filter(e=>e.from!==v.from).map(e=>e.from>v.from?{...e,gas}:e);h.push({from:v.from,rent:cur.rent,gas});return {...x,hist:h.sort((a,b)=>a.from<b.from?-1:1)};});
+      Data.settings({...S.settings,units});closeSheet();toast(bn(ids.length)+'টি ইউনিটে গ্যাস বিল বদলানো হয়েছে');
+    };
+  });
+}
+function openHouse(){
+  const s=S.settings;
+  openSheet(`${sheetHead('বাড়ির তথ্য')}<div class="sh-b">
+    ${fld('বাড়ির নাম',inp('houseName',s.houseName))}
+    ${fld('ঠিকানা',inp('address',s.address,'রশিদে দেখাবে'))}
+    ${fld('ভাড়া আদায়ের WhatsApp নম্বর',inp('waNumber',s.waNumber?bn(s.waNumber):'','০১xxxxxxxxx','inputmode="tel"'),'রশিদের "যোগাযোগ" বোতাম এই নম্বরে যাবে')}
+    ${fld('রশিদে গ্রহণকারীর নাম (ঐচ্ছিক)',inp('ownerName',s.ownerName,'যেমন: বাড়ির মালিক'))}
+  </div><div class="sh-f"><button class="btn pri block" data-save>${ic('check',18)} সংরক্ষণ করুন</button></div>`,sh=>{
+    sh.querySelector('[data-save]').onclick=()=>{const v=vals(sh);if(!v.houseName){toast('বাড়ির নাম লিখুন');return;}Data.settings({...S.settings,houseName:v.houseName,address:v.address,waNumber:toEn(v.waNumber),ownerName:v.ownerName});closeSheet();toast('সংরক্ষিত হয়েছে');};
+  });
+}
+function openRules(){
+  const s=S.settings;
+  openSheet(`${sheetHead('ভাড়ার নিয়ম')}<div class="sh-b">
+    ${fld('ভাড়া দেওয়ার শেষ তারিখ (প্রতি মাসের)',numInp('dueDay',s.dueDay,'১০'))}
+    ${fld('এর পর প্রতিদিনের জরিমানা (টাকা)',numInp('penaltyRate',s.penaltyRate,'১০০'))}
+    <div class="note">শেষ তারিখের পরদিন থেকে যেদিন সেই মাসের পুরো বিল জমা হয়, সেদিন পর্যন্ত প্রতিদিন জরিমানা যোগ হয়। কোনো সীমা নেই। প্রতিটি মাসের বিলের জরিমানা আলাদা গোনা হয়। টাকা নেওয়ার সময় জরিমানা মওকুফ করা যায়।</div>
+  </div><div class="sh-f"><button class="btn pri block" data-save>${ic('check',18)} সংরক্ষণ করুন</button></div>`,sh=>{
+    sh.querySelector('[data-save]').onclick=()=>{const v=vals(sh),d=Math.round(num(v.dueDay));if(d<1||d>28){toast('তারিখ ১ থেকে ২৮-এর মধ্যে দিন');return;}Data.settings({...S.settings,dueDay:d,penaltyRate:Math.max(0,num(v.penaltyRate))});closeSheet();toast('সংরক্ষিত হয়েছে');};
+  });
+}
+function openTpl(k){
+  openSheet(`${sheetHead('খসড়া: '+TPL_INFO[k])}<div class="sh-b">
+    ${fld('মেসেজ',`<textarea name="t" style="min-height:220px">${esc(tpl(k))}</textarea>`,'যা বসানো যাবে: '+TPL_KEYS[k])}
+    <button type="button" class="linkbtn" data-reset>মূল খসড়া ফেরত আনুন</button>
+  </div><div class="sh-f"><button class="btn pri block" data-save>${ic('check',18)} সংরক্ষণ করুন</button></div>`,sh=>{
+    sh.querySelector('[data-reset]').onclick=()=>{sh.querySelector('[name=t]').value=DEFAULT_TPL[k];};
+    sh.querySelector('[data-save]').onclick=()=>{const t=sh.querySelector('[name=t]').value;Data.settings({...S.settings,templates:{...(S.settings.templates||{}),[k]:t}});delete MSG.text[k];closeSheet();toast('সংরক্ষিত হয়েছে');};
+  });
+}
+function openWaApp(){
+  const cur=S.settings.waApp||'auto';
+  openSheet(`${sheetHead('কোন WhatsApp দিয়ে পাঠাবেন')}<div class="sh-b">
+    ${[['auto','স্বয়ংক্রিয়','ফোন নিজে জিজ্ঞেস করবে বা যেটা চালু আছে সেটায় খুলবে'],['wa','WhatsApp','সাধারণ WhatsApp-এ সরাসরি খুলবে (Android)'],['w4b','WhatsApp Business','Business অ্যাপে সরাসরি খুলবে (Android)']].map(([k,l,d])=>`<button class="set-row" data-k="${k}">${ic(cur===k?'check':'wa',20)}<div class="grow"><div class="t1">${l}</div><div class="t2">${d}</div></div></button>`).join('')}
+    <div class="note">ভাড়া আদায়ের নম্বরটি যে WhatsApp-এ খোলা আছে সেটি বাছাই করুন। iPhone ও কম্পিউটারে সবসময় স্বয়ংক্রিয়ভাবে খোলে।</div>
+  </div>`,sh=>{sh.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){Data.settings({...S.settings,waApp:b.dataset.k});closeSheet();toast('সংরক্ষিত হয়েছে');}});});
+}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+window.addEventListener('appinstalled',()=>{deferredPrompt=null;toast('অ্যাপ হোমস্ক্রিনে বসানো হয়েছে');});
+function doInstall(){
+  if(isStandalone()){toast('অ্যাপ হিসেবেই চালু আছে');return;}
+  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;});return;}
+  const ios=`<h4>iPhone / iPad</h4><ol class="steps"><li><b>Safari</b>-তে অ্যাপটি খুলুন</li><li>নিচের <b>Share</b> বোতাম (□↑) চাপুন</li><li><b>Add to Home Screen</b> চাপুন</li><li>উপরে ডানে <b>Add</b> চাপুন</li></ol>`;
+  const and=`<h4>Android</h4><ol class="steps"><li><b>Chrome</b>-এ অ্যাপটি খুলুন</li><li>উপরে ডানে <b>⋮</b> চাপুন</li><li><b>Install app</b> বা <b>Add to Home screen</b> চাপুন</li><li><b>Install</b> চাপুন</li></ol>`;
+  const pc=`<h4>কম্পিউটার</h4><ol class="steps"><li><b>Chrome</b> বা <b>Edge</b>-এ অ্যাপটি খুলুন</li><li>ঠিকানার ঘরের ডানে ইনস্টল চিহ্ন চাপুন, অথবা <b>⋮ → Cast, save and share → Install page as app</b></li><li><b>Install</b> চাপুন — ডেস্কটপে আইকন বসবে</li></ol>`;
+  const parts=isIOS?[ios,and,pc]:isAndroid?[and,ios,pc]:[pc,and,ios];
+  openSheet(`${sheetHead('হোমস্ক্রিনে অ্যাপ নামান')}<div class="sh-b"><div class="calc">${parts.join('')}</div>
+    <div class="note">একবার নামালে আইকনে চাপলেই আলাদা অ্যাপের মতো খুলবে।</div>
+    <button class="btn block" data-copy>${ic('copy',18)} অ্যাপের লিংক কপি</button></div>`,sh=>{sh.querySelector('[data-copy]').onclick=()=>copyText(location.origin+location.pathname);});
+}
+
+/* ---------- ব্যাকআপ ও Excel ---------- */
+function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
+const exportData=()=>({app:'tajnir',version:VERSION,at:new Date().toISOString(),settings:S.settings,tenants:S.tenants,payments:S.payments});
+const csvCell=v=>{v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+const csv=rows=>'\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+function csvPays(){
+  const rows=[['তারিখ','রশিদ নং','ইউনিট','তলা','ভাড়াটিয়া','টাকা','মাধ্যম','যে মাসের','জরিমানা','মওকুফ','অগ্রিম','নোট']];
+  [...S.payments].sort((a,b)=>a.date<b.date?-1:1).forEach(p=>{const t=tenantById(p.tenantId),u=unitById(p.unitId),r=p.r||{};rows.push([p.date,p.receiptNo,unitLabel(u),u?floorLabel(u.floor):'',t?t.name:r.tenant,p.amount,p.method,(r.items||[]).map(i=>monLabel(i.month)).join(' + '),r.penalty||0,r.waived||0,r.advance||0,p.note||'']);});
+  download('tajnir-joma-'+todayStr()+'.csv',csv(rows),'text/csv;charset=utf-8');
+}
+function csvDue(){
+  const rows=[['ইউনিট','ভাড়াটিয়া','ফোন','ভাড়া ও গ্যাস বাকি','জরিমানা','মোট পরিশোধযোগ্য','মেয়াদোত্তীর্ণ','দেরি (দিন)']];
+  S.tenants.forEach(t=>{const l=L(t);if(l.due>0)rows.push([unitLabel(unitById(t.unitId)),t.name,t.phone,l.prDue,l.penDue,Math.round(l.due),Math.round(l.overdue),l.lateDays]);});
+  download('tajnir-bokeya-'+todayStr()+'.csv',csv(rows),'text/csv;charset=utf-8');
+}
+function restoreData(d){
+  if(!d||d.app!=='tajnir'||!d.settings){toast('এটি সঠিক ব্যাকআপ ফাইল নয়');return;}
+  if(!confirm('ব্যাকআপ ('+(d.at||'').slice(0,10)+') থেকে সব তথ্য ফেরত আনবেন? এখনকার তথ্য বদলে যাবে।'))return;
+  if(LOCAL){S.settings=d.settings;S.tenants=d.tenants||[];S.payments=d.payments||[];(d.payments||[]).forEach(p=>{if(p.r)S._receipts[p.receiptId]={j:JSON.stringify(p.r),cancelled:false};});lsSave();refresh();toast('ফেরত আনা হয়েছে');return;}
+  const ops=[['set',db.doc('app/settings'),clean(d.settings)]];
+  const keepT=new Set((d.tenants||[]).map(x=>x.id)),keepP=new Set((d.payments||[]).map(x=>x.id));
+  S.tenants.forEach(x=>{if(!keepT.has(x.id))ops.push(['del',db.collection('tenants').doc(x.id)]);});
+  S.payments.forEach(x=>{if(!keepP.has(x.id))ops.push(['del',db.collection('payments').doc(x.id)]);});
+  (d.tenants||[]).forEach(x=>ops.push(['set',db.collection('tenants').doc(x.id),clean(x)]));
+  (d.payments||[]).forEach(x=>{ops.push(['set',db.collection('payments').doc(x.id),clean(x)]);if(x.r)ops.push(['set',db.collection('receipts').doc(x.receiptId),{j:JSON.stringify(x.r),cancelled:false,at:x.createdAt||Date.now()}]);});
+  (async()=>{for(let i=0;i<ops.length;i+=400){const b=db.batch();ops.slice(i,i+400).forEach(o=>o[0]==='set'?b.set(o[1],o[2]):b.delete(o[1]));await b.commit();}toast('ফেরত আনা হয়েছে');})().catch(fbErr);
+}
+function pickRestore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{restoreData(JSON.parse(r.result));}catch(e){toast('ফাইলটি পড়া যায়নি');}};r.readAsText(f);};i.click();}
+async function dailyBackup(){
+  if(LOCAL||!db)return;const d=todayStr();if(localStorage.getItem('tn_bk')===d)return;
+  if(!S.tenants.length&&!S.payments.length)return;
+  try{const ref=db.collection('backups').doc(d);const ex=await ref.get();if(!ex.exists)await ref.set({at:Date.now(),data:JSON.stringify(exportData())});
+    const all=await db.collection('backups').get();const ids=all.docs.map(x=>x.id).sort();while(ids.length>7)await db.collection('backups').doc(ids.shift()).delete();
+    localStorage.setItem('tn_bk',d);}catch(e){console.warn(e);}
+}
+async function openCloudBk(){
+  const sh=openSheet(`${sheetHead('ক্লাউড ব্যাকআপ')}<div class="sh-b"><div class="empty">লোড হচ্ছে…</div></div>`);
+  try{const q=await db.collection('backups').get();const docs=q.docs.sort((a,b)=>a.id<b.id?1:-1);
+    sh.querySelector('.sh-b').innerHTML=`<div class="note">প্রতিদিন অ্যাপ খুললে নিজে থেকে একটি ব্যাকআপ হয়। শেষ ৭ দিনের ব্যাকআপ রাখা হয়।</div><div class="card list" style="padding:2px 14px">${docs.length?docs.map(x=>`<div class="row"><div class="grow"><div class="t1">${dateLabel(x.id)}</div></div><button class="btn sm" data-r="${x.id}">ফেরত আনুন</button></div>`).join(''):'<div class="empty">এখনও কোনো ব্যাকআপ নেই</div>'}</div>`;
+    sh.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const doc=docs.find(x=>x.id===b.dataset.r);try{restoreData(JSON.parse(doc.data().data));}catch(er){toast('ব্যাকআপ পড়া যায়নি');}});
+  }catch(e){sh.querySelector('.sh-b').innerHTML='<div class="empty">ব্যাকআপ আনা যায়নি</div>';}
+}
+
+/* ---------- বোতামের কাজ ---------- */
+const ACT={
+  closeSheet:()=>closeSheet(),
+  back:()=>history.back(),
+  tab:d=>tab(d.v),
+  unit:d=>go({v:'unit',id:d.id}),
+  tenant:d=>go({v:'tenant',id:d.id}),
+  mon:d=>{S.month=addMon(S.month,+d.k);render();},
+  pay:d=>openPay(d.tid||''),
+  payInfo:d=>openPayInfo(d.id),
+  remind:d=>{const t=tenantById(d.id);if(t)openWA(t.phone,reminderMsg(t));},
+  addTenant:d=>openTenantForm(null,d.id),
+  editTenant:d=>openTenantForm(tenantById(d.id)),
+  endTenant:d=>openEndTenant(tenantById(d.id)),
+  delTenant:d=>{const t=tenantById(d.id);if(t&&confirm(t.name+'-কে মুছে ফেলবেন?')){Data.del('tenants',t.id);if(S.view.v==='tenant')history.back();}},
+  unitEdit:d=>openUnitEdit(unitById(d.id)),
+  unitsSet:()=>openUnitsSet(),
+  bulkGas:()=>openBulkGas(),
+  house:()=>openHouse(),
+  rules:()=>openRules(),
+  tplEdit:d=>openTpl(d.k),
+  waApp:()=>openWaApp(),
+  install:()=>doInstall(),
+  copyApp:()=>copyText(location.origin+location.pathname),
+  csvPays:()=>csvPays(),
+  csvDue:()=>csvDue(),
+  backup:()=>download('tajnir-backup-'+todayStr()+'.json',JSON.stringify(exportData(),null,1),'application/json'),
+  restore:()=>pickRestore(),
+  cloudBk:()=>openCloudBk(),
+  logout:()=>{if(confirm('লগআউট করবেন?'))auth.signOut();},
+  login:()=>login(),
+  msgDue:()=>{MSG.type='urgent';MSG.sel=msgDefaultSel('urgent');saveQ(null);tab('msg');},
+  msgReset:()=>{delete MSG.text[MSG.type];render();},
+  msgPick:d=>{const r=msgList().filter(x=>x.t);MSG.sel=d.k==='none'?new Set():d.k==='due'?new Set(r.filter(x=>L(x.t).overdue>0||(MSG.type==='reminder'&&L(x.t).due>0)).map(x=>x.u.id)):new Set(r.map(x=>x.u.id));render();},
+  msgFloor:d=>{const r=msgList().filter(x=>x.t&&x.u.floor===+d.f),all=r.every(x=>MSG.sel.has(x.u.id));r.forEach(x=>all?MSG.sel.delete(x.u.id):MSG.sel.add(x.u.id));render();},
+  msgToggle:d=>{MSG.sel.has(d.id)?MSG.sel.delete(d.id):MSG.sel.add(d.id);render();},
+  msgStart:()=>{
+    const text=msgText();
+    if(MSG.type==='meeting'&&(!MSG.f.তারিখ||!MSG.f.সময়)){toast('সভার তারিখ ও সময় দিন');return;}
+    if(MSG.type==='notice'&&!MSG.f.বিষয়){toast('নোটিশের বিষয়বস্তু লিখুন');return;}
+    if(MSG.type==='urgent'&&!MSG.f.তারিখ){toast('কোন তারিখের মধ্যে দিতে হবে লিখুন');return;}
+    const items=msgList().filter(x=>x.t&&MSG.sel.has(x.u.id)).map(({u,t})=>({unit:unitLabel(u),name:t.name,phone:t.phone,phone2:t.phone2||'',text:fill(text,msgVars(t,u)),sent:false}));
+    saveQ({type:MSG.type,items,at:Date.now()});render();window.scrollTo(0,0);
+  },
+  qSend:d=>{const q=loadQ();if(!q)return;const it=q.items[+d.i];if(!it)return;openWA(d.two?it.phone2:it.phone,it.text);it.sent=true;saveQ(q);setTimeout(render,300);},
+  qEnd:()=>{const q=loadQ();if(q&&q.items.some(i=>!i.sent)&&!confirm('সবাইকে পাঠানো হয়নি। তবুও বন্ধ করবেন?'))return;saveQ(null);MSG.sel=null;render();},
+};
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('[data-mtype] button');
+  if(sb){MSG.type=sb.dataset.v;MSG.sel=msgDefaultSel(MSG.type);render();return;}
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset,b,e);}
+});
+app.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.mf!=null){MSG.f[el.dataset.mf]=el.value;updPrev();}
+  else if(el.hasAttribute('data-mtext')){MSG.text[MSG.type]=el.value;updPrev();}
+});
+function updPrev(){const p=$('#mprev');if(!p)return;const f=msgList().find(x=>x.t&&MSG.sel&&MSG.sel.has(x.u.id));p.textContent=f?fill(msgText(),msgVars(f.t,f.u)):'কাউকে বাছাই করা হয়নি';}
+
+/* =====================================================================
+   রশিদের পাতা (ভাড়াটিয়ারা লিংক থেকে খুলবেন — লগইন লাগে না)
+   ===================================================================== */
+async function showReceipt(rid){
+  document.title='ভাড়ার রশিদ';
+  let doc=null;
+  try{
+    if(LOCAL){lsLoad();doc=S._receipts[rid];}
+    else{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_CONFIG.projectId}/databases/(default)/documents/receipts/${encodeURIComponent(rid)}?key=${FIREBASE_CONFIG.apiKey}`);
+      if(r.ok){const j=await r.json();doc={j:j.fields.j.stringValue,cancelled:!!(j.fields.cancelled&&j.fields.cancelled.booleanValue)};}}
+  }catch(e){}
+  if(!doc){app.innerHTML=`<div class="rc"><div class="rc-card" style="text-align:center"><div class="logo" style="margin:0 auto 10px">${ic('receipt',22)}</div>রশিদটি পাওয়া যায়নি।<div class="small mut" style="margin-top:6px">ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</div></div></div>`;return;}
+  const R=JSON.parse(doc.j);document.title='ভাড়ার রশিদ — '+R.house;
+  const items=(R.items||[]).map(i=>`<div class="kv"><span>${monLabel(i.month)}<span class="mut">${partLbl(i)}</span>${i.month!=='0000-00'?`<small>ভাড়া ${money(i.rent)}${i.gas?' + গ্যাস '+money(i.gas):''}</small>`:''}</span><span>${money(i.amount)}</span></div>`).join('')
+    +(R.penalty?`<div class="kv"><span>বিলম্ব জরিমানা</span><span>${money(R.penalty)}</span></div>`:'')
+    +(R.advance?`<div class="kv"><span>অগ্রিম জমা</span><span>${money(R.advance)}</span></div>`:'')
+    +(R.waived?`<div class="kv"><span class="mut">জরিমানা মওকুফ</span><span class="mut">${money(R.waived)}</span></div>`:'');
+  const wa=R.wa?`https://wa.me/${waNum(R.wa)}?text=${encodeURIComponent('আসসালামু আলাইকুম। আমি '+R.unit+'-এর ভাড়াটিয়া '+R.tenant+'। রশিদ নং '+bn(R.no)+' প্রসঙ্গে —\n')}`:'';
+  app.innerHTML=`<div class="rc"><div class="rc-card">
+    ${doc.cancelled?'<div class="stamp">এই রশিদটি বাতিল করা হয়েছে</div>':''}
+    <div class="rc-head"><div class="logo">${ic('house',22)}</div><h1>${esc(R.house)}</h1>${R.address?`<div class="ad">${esc(R.address)}</div>`:''}<div class="rc-title">ভাড়া পরিশোধের রশিদ</div></div>
+    <div class="rc-meta"><span>রশিদ নং ${bn(String(R.no).padStart(4,'0'))}</span><span>${dateLabel(R.date)}</span></div>
+    <div class="rc-who"><b>${esc(R.tenant)}</b><div class="small mut">${esc(R.unit)} · ${esc(R.floor||'')}</div></div>
+    <div class="rc-items">${items}</div>
+    <div class="rc-total"><div class="l">মোট জমা · ${esc(R.method||'')}</div><div class="v">${money(R.amount)}</div></div>
+    <div class="rc-st">${R.dueAfter>0?`এখনও বাকি <b class="due-c">${money(R.dueAfter)}</b>`:R.creditAfter>0?`অগ্রিম জমা আছে <b>${money(R.creditAfter)}</b>`:`<span class="ok-c">${ic('check',16)} সব পরিশোধিত</span>`}</div>
+    ${R.note?`<div class="small mut" style="text-align:center;margin-top:6px">${esc(R.note)}</div>`:''}
+    ${R.owner?`<div class="small mut" style="text-align:right;margin-top:14px">গ্রহণকারী: ${esc(R.owner)}</div>`:''}
+  </div>
+  <div class="rc-foot noprint">যেকোনো প্রয়োজনে যোগাযোগ করুন${wa?`<br><a class="rc-wa" href="${wa}" target="_blank" rel="noopener">${ic('wa',18)} WhatsApp-এ যোগাযোগ</a>`:''}</div>
+  <div class="rc-print noprint"><button class="linkbtn" onclick="window.print()">প্রিন্ট / PDF</button></div>
+  </div>`;
+}
+
+/* =====================================================================
+   শুরু
+   ===================================================================== */
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+function addManifest(){
+  if(location.protocol==='file:')return;
+  const l=document.createElement('link');l.rel='manifest';l.href='manifest.json';document.head.appendChild(l);
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+function renderLogin(msg){
+  app.innerHTML=`<div class="login"><div class="logo">${ic('house',32)}</div><h1>তাজ নীড়</h1><p>ভাড়া আদায়ের হিসাব</p>${msg||''}<button class="btn pri" data-act="login" style="padding:11px 22px">${ic('user',18)} Google দিয়ে প্রবেশ করুন</button></div>`;
+}
+function login(){
+  const pr=new firebase.auth.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+  auth.signInWithPopup(pr).catch(e=>{if(/popup|operation-not-supported|web-storage/.test(e.code||''))auth.signInWithRedirect(pr);else toast('লগইন হয়নি: '+(e.code||''));});
+}
+let subscribed=false;
+function subscribe(){
+  if(subscribed)return;subscribed=true;
+  const got={s:false,t:false,p:false};
+  const ready=k=>{got[k]=true;if(got.s&&got.t&&got.p&&!S.loaded){S.loaded=true;render();setTimeout(dailyBackup,4000);}else refresh();};
+  db.doc('app/settings').onSnapshot(d=>{
+    if(!d.exists){if(d.metadata.fromCache)return;const s=defaultSettings();db.doc('app/settings').set(s);S.settings=s;}
+    else S.settings=d.data();
+    if(!S.settings.units)S.settings.units=[];
+    ready('s');sheetRefreshers.forEach(f=>f());
+  },e=>{console.error(e);app.innerHTML=`<div class="login"><h1>অনুমতি নেই</h1><p>Firestore-এর Rules ঠিকমতো বসানো আছে কিনা দেখুন।</p><button class="btn" data-act="logout">লগআউট</button></div>`;});
+  db.collection('tenants').onSnapshot(q=>{S.tenants=q.docs.map(d=>d.data());ready('t');},fbErr);
+  db.collection('payments').onSnapshot(q=>{S.payments=q.docs.map(d=>d.data());ready('p');},fbErr);
+}
+/* প্রথম যে Google অ্যাকাউন্ট দিয়ে লগইন হয়, সেটিই এই অ্যাপের মালিক হিসেবে বসে যায়; অন্য কেউ ঢুকতে পারে না */
+async function claimOwner(u){
+  const ref=db.doc('app/owner');
+  let o=await ref.get();
+  if(!o.exists){await ref.set({uid:u.uid,email:u.email||'',at:Date.now()});o=await ref.get();}
+  return o.exists&&o.data().uid===u.uid;
+}
+function boot(){
+  const rid=new URLSearchParams(location.search).get('r');
+  if(rid){showReceipt(rid);return;}
+  addManifest();
+  history.replaceState({v:S.view,s:0},'');
+  if(LOCAL){
+    lsLoad();if(!S.settings){S.settings=defaultSettings();lsSave();}
+    S.loaded=true;S.user={email:'লোকাল মোড'};render();return;
+  }
+  loadScript(SDK+'firebase-app-compat.js').then(()=>Promise.all([loadScript(SDK+'firebase-auth-compat.js'),loadScript(SDK+'firebase-firestore-compat.js')])).then(()=>{
+    firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();
+    db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+    auth.getRedirectResult().catch(()=>{});
+    auth.onAuthStateChanged(async u=>{
+      if(!u){renderLogin();return;}
+      app.innerHTML='<div class="loading">যাচাই হচ্ছে…</div>';
+      let ok=true;
+      try{ok=await claimOwner(u);}catch(e){console.warn(e);ok=!/permission/.test(e&&e.code||'');}
+      if(!ok){renderLogin(`<p class="due-c small">${esc(u.email)} অ্যাকাউন্টের অনুমতি নেই</p>`);auth.signOut();return;}
+      S.user=u;render();subscribe();
+    });
+  }).catch(()=>{app.innerHTML=`<div class="login"><h1>সংযোগ নেই</h1><p>ইন্টারনেট সংযোগ দেখে আবার খুলুন।</p><button class="btn" onclick="location.reload()">আবার চেষ্টা</button></div>`;});
+}
+boot();
+
+</script>
+</body>
+</html>
